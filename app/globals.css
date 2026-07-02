@@ -1,0 +1,434 @@
+@import "tailwindcss";
+
+html {
+  scroll-padding-top: 5rem;
+}
+
+::selection {
+  background: rgba(99, 102, 241, 0.35);
+}
+
+/* ---------- Scroll reveal ---------- */
+
+.reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  filter: blur(6px);
+  transition:
+    opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.9s cubic-bezier(0.22, 1, 0.36, 1),
+    filter 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+  transition-delay: var(--reveal-delay, 0ms);
+  will-change: opacity, transform, filter;
+}
+
+.reveal[data-from="left"] {
+  transform: translateX(-40px);
+}
+
+.reveal[data-from="down"] {
+  transform: translateY(-28px);
+}
+
+.reveal[data-from="right"] {
+  transform: translateX(40px);
+}
+
+.reveal[data-from="scale"] {
+  transform: scale(0.92);
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: none;
+  filter: blur(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .reveal {
+    opacity: 1;
+    transform: none;
+    filter: none;
+    transition: none;
+  }
+  .animate-float,
+  .animate-drift,
+  .animate-push,
+  .animate-row-in,
+  .animate-orb-pulse,
+  .animate-bg-drift,
+  .animate-phone-zoom,
+  .animate-cta-pulse,
+  .animate-glow-fade,
+  .animate-float-a,
+  .animate-float-b,
+  .animate-float-c,
+  .animate-float-phone,
+  .animate-reflection,
+  .animate-rings-pulse,
+  .animate-glow-breathe,
+  .animate-glow-pulse,
+  .animate-draw-line,
+  .animate-breathe,
+  .animate-sheen,
+  .animate-ambient,
+  .animate-bounce {
+    animation: none !important;
+  }
+}
+
+/* ---------- Ambient animations ---------- */
+
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-14px);
+  }
+}
+
+.animate-float {
+  animation: float 6s ease-in-out infinite;
+}
+
+/* Orb heartbeat (hero) */
+@keyframes orb-pulse {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.05);
+  }
+}
+
+.animate-orb-pulse {
+  animation: orb-pulse 5s ease-in-out infinite;
+}
+
+/* Slow-breathing background gradient (hero) */
+@keyframes bg-drift {
+  0%,
+  100% {
+    transform: translate(0, 0) scale(1);
+  }
+  50% {
+    transform: translate(-2%, 1.5%) scale(1.06);
+  }
+}
+
+.animate-bg-drift {
+  animation: bg-drift 16s ease-in-out infinite;
+}
+
+/* Subtle continuous zoom on the hero phone */
+@keyframes phone-zoom {
+  from {
+    transform: scale(1);
+  }
+  to {
+    transform: scale(1.04);
+  }
+}
+
+.animate-phone-zoom {
+  animation: phone-zoom 9s ease-in-out infinite alternate;
+}
+
+/* CTA heartbeat (footer) */
+@keyframes cta-pulse {
+  0%,
+  100% {
+    transform: scale(1);
+    box-shadow: 0 0 0 0 rgba(255, 255, 255, 0.3);
+  }
+  50% {
+    transform: scale(1.04);
+    box-shadow: 0 0 0 12px rgba(255, 255, 255, 0);
+  }
+}
+
+.animate-cta-pulse {
+  animation: cta-pulse 2.6s ease-in-out infinite;
+}
+
+/* Giant wordmark glow (footer) */
+@keyframes glow-fade {
+  0%,
+  100% {
+    opacity: 1;
+    filter: drop-shadow(0 0 40px rgba(139, 92, 246, 0.5));
+  }
+  50% {
+    opacity: 0.85;
+    filter: drop-shadow(0 0 80px rgba(139, 92, 246, 0.85));
+  }
+}
+
+.animate-glow-fade {
+  animation: glow-fade 6s ease-in-out infinite;
+}
+
+/* ---------- Showcase micro-interactions ---------- */
+
+/* Device slow vertical float */
+@keyframes float-phone {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+.animate-float-phone {
+  animation: float-phone 5.5s ease-in-out infinite;
+}
+
+/* Light band traveling across the device glass */
+@keyframes reflection {
+  0% {
+    transform: translateX(-180%) rotate(18deg);
+  }
+  100% {
+    transform: translateX(280%) rotate(18deg);
+  }
+}
+
+.animate-reflection {
+  animation: reflection 6.5s ease-in-out infinite;
+}
+
+/* Concentric rings breathing between 15% and 30% opacity */
+@keyframes rings-pulse {
+  0%,
+  100% {
+    opacity: 0.15;
+  }
+  50% {
+    opacity: 0.3;
+  }
+}
+
+.animate-rings-pulse {
+  animation: rings-pulse 5s ease-in-out infinite;
+}
+
+/* Ambient glow expanding and contracting behind the device */
+@keyframes glow-breathe {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 0.5;
+  }
+  50% {
+    transform: scale(1.18);
+    opacity: 0.85;
+  }
+}
+
+.animate-glow-breathe {
+  animation: glow-breathe 6s ease-in-out infinite;
+}
+
+/* ---------- Feature-grid micro-interactions ---------- */
+
+/* Floating chips/icons — three drift paths so neighbors never sync */
+@keyframes float-a {
+  0%,
+  100% {
+    transform: translate(0, 0);
+  }
+  33% {
+    transform: translate(4px, -5px);
+  }
+  66% {
+    transform: translate(-3px, 4px);
+  }
+}
+
+@keyframes float-b {
+  0%,
+  100% {
+    transform: translate(0, 0);
+  }
+  33% {
+    transform: translate(-5px, 3px);
+  }
+  66% {
+    transform: translate(4px, -4px);
+  }
+}
+
+@keyframes float-c {
+  0%,
+  100% {
+    transform: translate(0, 0);
+  }
+  50% {
+    transform: translate(3px, 5px);
+  }
+}
+
+.animate-float-a {
+  animation: float-a 7s ease-in-out infinite;
+}
+
+.animate-float-b {
+  animation: float-b 8.5s ease-in-out infinite;
+}
+
+.animate-float-c {
+  animation: float-c 6s ease-in-out infinite;
+}
+
+/* Soft pulsing purple glow */
+@keyframes glow-pulse {
+  0%,
+  100% {
+    box-shadow: 0 0 30px -6px rgba(139, 92, 246, 0.45);
+  }
+  50% {
+    box-shadow: 0 0 55px -6px rgba(139, 92, 246, 0.85);
+  }
+}
+
+.animate-glow-pulse {
+  animation: glow-pulse 4.5s ease-in-out infinite;
+}
+
+/* SVG line drawing itself over and over */
+@keyframes draw-line {
+  0% {
+    stroke-dashoffset: 220;
+  }
+  55%,
+  70% {
+    stroke-dashoffset: 0;
+  }
+  100% {
+    stroke-dashoffset: -220;
+  }
+}
+
+.animate-draw-line {
+  stroke-dasharray: 220;
+  animation: draw-line 6s ease-in-out infinite;
+}
+
+/* Breathing pill/button */
+@keyframes breathe {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.02);
+  }
+}
+
+.animate-breathe {
+  animation: breathe 3.5s ease-in-out infinite;
+}
+
+/* Gradient highlight sweeping across a zone */
+@keyframes sheen {
+  0%,
+  100% {
+    transform: translateX(-60%);
+    opacity: 0;
+  }
+  45%,
+  55% {
+    opacity: 1;
+  }
+  50% {
+    transform: translateX(60%);
+  }
+}
+
+.animate-sheen {
+  animation: sheen 9s ease-in-out infinite;
+}
+
+/* Ambient purple lighting slowly swelling */
+@keyframes ambient {
+  0%,
+  100% {
+    opacity: 0.55;
+    transform: translate(-50%, -50%) scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1.15);
+  }
+}
+
+.animate-ambient {
+  animation: ambient 10s ease-in-out infinite;
+}
+
+@keyframes drift {
+  0%,
+  100% {
+    transform: translate(0, 0) scale(1);
+  }
+  33% {
+    transform: translate(40px, -30px) scale(1.08);
+  }
+  66% {
+    transform: translate(-30px, 20px) scale(0.95);
+  }
+}
+
+.animate-drift {
+  animation: drift 18s ease-in-out infinite;
+}
+
+/* Push notification loop inside the phone mockup */
+@keyframes push {
+  0%,
+  8% {
+    opacity: 0;
+    transform: translateY(-120%);
+  }
+  14%,
+  72% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  80%,
+  100% {
+    opacity: 0;
+    transform: translateY(-120%);
+  }
+}
+
+.animate-push {
+  animation: push 7s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+/* Inbox rows sliding in inside the hero mockup */
+@keyframes row-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-row-in {
+  opacity: 0;
+  animation: row-in 0.7s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  animation-delay: var(--row-delay, 0ms);
+}
+
