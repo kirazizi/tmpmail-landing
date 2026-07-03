@@ -1,3 +1,4 @@
+import PageShell from "@/components/PageShell";
 import Nav from "@/components/Nav";
 import Hero from "@/components/Hero";
 import Statement from "@/components/Statement";
@@ -9,13 +10,15 @@ import Footer from "@/components/Footer";
 export default function LandingPage() {
   return (
     <main>
-      <Nav />
-      <Hero />
-      <Statement />
-      <Upgrade />
-      <FeatureGrid />
-      <Showcase />
-      <Footer />
+      <PageShell>
+        <Nav />
+        <Hero />
+        <Statement />
+        <Upgrade />
+        <FeatureGrid />
+        <Showcase />
+        <Footer />
+      </PageShell>
     </main>
   );
 }

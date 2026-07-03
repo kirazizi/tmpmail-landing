@@ -190,7 +190,7 @@ export default function Footer() {
             className="relative"
           >
             <p className="animate-glow-fade select-none whitespace-nowrap text-center leading-none">
-              <span className="animate-text-gradient bg-gradient-to-r from-white via-violet-200 to-white bg-clip-text font-semibold uppercase tracking-tight text-transparent text-[clamp(3rem,15vw,13rem)]">
+              <span className="animate-text-gradient bg-gradient-to-r from-white via-violet-200 to-white bg-clip-text font-semibold uppercase tracking-tight text-transparent font-[family-name:var(--font-space-grotesk)] text-[clamp(3rem,15vw,13rem)]">
                 tmp&nbsp;mail
               </span>
             </p>

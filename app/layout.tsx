@@ -1,8 +1,13 @@
 import type { Metadata } from "next";
-import { DM_Sans, Playfair_Display } from "next/font/google";
+import { DM_Sans, Playfair_Display, Space_Grotesk } from "next/font/google";
 import "./globals.css";
 
 const dmSans = DM_Sans({ subsets: ["latin"], display: "swap" });
+const spaceGrotesk = Space_Grotesk({
+  subsets: ["latin"],
+  variable: "--font-space-grotesk",
+  display: "swap",
+});
 const playfair = Playfair_Display({
   subsets: ["latin"],
   style: ["italic"],
@@ -30,9 +35,9 @@ export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" className="scroll-smooth">
+    <html lang="en">
       <body
-        className={`${dmSans.className} ${playfair.variable} bg-zinc-950 text-zinc-100 antialiased`}
+        className={`${dmSans.className} ${playfair.variable} ${spaceGrotesk.variable} bg-zinc-950 text-zinc-100 antialiased`}
       >
         {children}
       </body>

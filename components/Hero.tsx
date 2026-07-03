@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { motion, useScroll, useTransform } from "framer-motion";
 import { Apple, Bell, Clock, Copy, Mail, Play } from "lucide-react";
 import Tilt from "@/components/Tilt";
+import Globe from "@/components/Globe";
 import ScrollCue from "@/components/ScrollCue";
 import { site } from "@/lib/site";
 
@@ -95,14 +96,13 @@ export default function Hero() {
       ref={ref}
       className="relative h-[100svh] min-h-[700px] overflow-hidden bg-[#07050e]"
     >
-      {/* Animated radial gradients + vignette + noise */}
+      {/* Deep-space base: faint violet nebula high, black at the edges */}
       <motion.div style={{ y: bgY, opacity: glowFade }} className="absolute inset-0">
-        <div className="animate-bg-drift absolute inset-[-10%] bg-[radial-gradient(85%_70%_at_50%_30%,#7c3aed_0%,#5b21b6_35%,#2e1065_65%,#0a0616_95%)]" />
-        <div className="animate-ambient absolute left-1/2 top-1/2 h-[60%] w-[70%] rounded-full bg-violet-400/20 blur-[130px]" />
-        <div className="absolute inset-0 bg-[radial-gradient(90%_85%_at_50%_45%,transparent_50%,rgba(4,2,10,0.7)_100%)]" />
+        <div className="absolute inset-[-10%] bg-[radial-gradient(70%_55%_at_50%_0%,#1c0f3a_0%,#0b0618_50%,#050208_100%)]" />
+        <div className="animate-ambient absolute left-1/2 top-[8%] h-[40%] w-[70%] rounded-full bg-violet-700/15 blur-[130px]" />
         <div
           aria-hidden
-          className="absolute inset-0 opacity-[0.045] mix-blend-overlay"
+          className="absolute inset-0 opacity-[0.05] mix-blend-overlay"
           style={{ backgroundImage: NOISE }}
         />
       </motion.div>
@@ -137,7 +137,7 @@ export default function Hero() {
           variants={charContainer}
           initial="hidden"
           animate="show"
-          className="lowercase font-semibold tracking-tight leading-none text-white text-[clamp(3.5rem,12.5vw,11rem)] [text-shadow:0_0_60px_rgba(196,181,253,0.4)]"
+          className="lowercase font-semibold tracking-tight leading-none text-white font-[family-name:var(--font-space-grotesk)] text-[clamp(3.5rem,12.5vw,11rem)] [text-shadow:0_0_60px_rgba(196,181,253,0.4)]"
         >
           {TITLE.split("").map((c, i) => (
             <motion.span key={i} variants={charVar} className="inline-block">
@@ -151,27 +151,29 @@ export default function Hero() {
           transition={{ duration: 0.7, delay: 1.05, ease: EASE }}
           className="mt-3 text-lg font-medium text-violet-100/85 md:text-2xl"
         >
-          The Disposable Email App
+          One click. One hour. Zero trace.
         </motion.p>
       </motion.div>
 
-      {/* Living blob behind the phone */}
+      {/* Dotted Earth rising from the bottom — atmosphere rim + rotating dot globe */}
       <motion.div
         style={{ y: blobY, opacity: glowFade }}
-        className="pointer-events-none absolute left-1/2 top-[52%] w-[min(94vw,760px)] -translate-x-1/2 -translate-y-1/2"
+        className="pointer-events-none absolute left-1/2 top-[42%] z-[1] w-[min(125vw,1150px)] -translate-x-1/2"
       >
-        <div className="animate-glow-breathe absolute inset-10 rounded-full bg-violet-400/30 blur-[120px]" />
         <motion.div
-          initial={{ opacity: 0, scale: 0.9 }}
-          animate={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 1.4, delay: 0.5, ease: EASE }}
+          initial={{ opacity: 0, scale: 0.93, y: 80 }}
+          animate={{ opacity: 1, scale: 1, y: 0 }}
+          transition={{ duration: 1.8, delay: 0.4, ease: EASE }}
+          className="relative aspect-square"
         >
-          <div className="animate-blob-pulse">
-            <div className="animate-blob-hue">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src="/transparent_gif.gif" alt="" className="w-full h-auto" />
-            </div>
-          </div>
+          {/* Halo bloom behind the sphere */}
+          <div className="animate-glow-breathe absolute inset-[-6%] rounded-full bg-violet-600/25 blur-[140px]" />
+          {/* Atmosphere: dark body with a glowing violet rim */}
+          <div className="absolute inset-0 rounded-full bg-[radial-gradient(closest-side,rgba(15,7,36,0.94)_58%,rgba(76,29,149,0.5)_86%,rgba(167,139,250,0.85)_97.5%,transparent_101%)] shadow-[0_-30px_140px_-10px_rgba(139,92,246,0.5)]" />
+          {/* Rotating dotted continents */}
+          <Globe className="absolute inset-[3.5%] h-[93%] w-[93%]" />
+          {/* Light falls from above — the lower half sinks into shadow */}
+          <div className="absolute inset-0 rounded-full bg-[linear-gradient(to_bottom,transparent_35%,rgba(4,2,10,0.9)_80%)]" />
         </motion.div>
       </motion.div>
 
