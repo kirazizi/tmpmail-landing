@@ -6,7 +6,7 @@ export const site = {
   playStore: "https://play.google.com/store/apps/details?id=com.anonymous.tmp-mail-mobile",
   appStore: "https://apps.apple.com/app/tmp-mail",
   kofi: "https://ko-fi.com/tmpmail",
-  email: "hello@tmpmail.dev",
+  email: "contact@tmpmail.dev",
   // TODO: replace with real social profiles when they exist.
   socials: [
     { label: "Instagram", href: "https://instagram.com/tmpmail.dev" },

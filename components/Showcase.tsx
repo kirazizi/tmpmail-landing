@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState, type ReactNode } from "react";
-import { motion, useMotionValue, useSpring } from "framer-motion";
+import { motion } from "framer-motion";
 import {
   Apple,
   ArrowUpRight,
@@ -14,6 +14,7 @@ import {
   Search,
 } from "lucide-react";
 import { Parallax } from "@/components/motion";
+import Tilt from "@/components/Tilt";
 import { site } from "@/lib/site";
 
 const EASE = [0.22, 1, 0.36, 1] as const;
@@ -114,37 +115,6 @@ function CountUpTimer({ className = "" }: { className?: string }) {
       <span className="text-violet-400">:</span>
       {ss}
     </span>
-  );
-}
-
-/** 3D tilt that follows the cursor, springs back on leave. */
-function Tilt({ children }: { children: ReactNode }) {
-  const rx = useMotionValue(0);
-  const ry = useMotionValue(0);
-  const srx = useSpring(rx, { stiffness: 140, damping: 18 });
-  const sry = useSpring(ry, { stiffness: 140, damping: 18 });
-
-  return (
-    <div
-      style={{ perspective: 900 }}
-      onMouseMove={(e) => {
-        const r = e.currentTarget.getBoundingClientRect();
-        ry.set(((e.clientX - r.left) / r.width - 0.5) * 10);
-        rx.set(-((e.clientY - r.top) / r.height - 0.5) * 8);
-      }}
-      onMouseLeave={() => {
-        rx.set(0);
-        ry.set(0);
-      }}
-    >
-      <motion.div
-        style={{ rotateX: srx, rotateY: sry, transformStyle: "preserve-3d" }}
-        whileHover={{ y: -8 }}
-        transition={{ type: "spring", stiffness: 220, damping: 20 }}
-      >
-        {children}
-      </motion.div>
-    </div>
   );
 }
 

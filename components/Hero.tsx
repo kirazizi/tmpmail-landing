@@ -1,185 +1,303 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { Bell, Clock, Copy, Mail } from "lucide-react";
-import { Reveal } from "@/components/motion";
+import { motion, useScroll, useTransform } from "framer-motion";
+import { Apple, Bell, Clock, Copy, Mail, Play } from "lucide-react";
+import Tilt from "@/components/Tilt";
 import ScrollCue from "@/components/ScrollCue";
+import { site } from "@/lib/site";
 
-// Deterministic particle field (golden-angle spiral) so SSR and client match.
-const PARTICLES = Array.from({ length: 26 }, (_, i) => {
-  const angle = (i * 137.5 * Math.PI) / 180;
-  return {
-    x: Math.cos(angle),
-    y: Math.sin(angle),
-    r: 40 + (i % 5) * 28,
-    size: 3 + (i % 3) * 2,
-  };
+const EASE = [0.22, 1, 0.36, 1] as const;
+
+const NOISE =
+  "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='2'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23n)' opacity='0.35'/%3E%3C/svg%3E\")";
+
+// Deterministic atmospheric particles (golden-angle spread).
+const PARTICLES = Array.from({ length: 14 }, (_, i) => ({
+  left: `${(i * 137.5) % 100}%`,
+  top: `${(i * 61.8 + 15) % 90}%`,
+  size: 2 + (i % 3),
+  duration: 7 + (i % 5) * 1.5,
+  delay: (i % 7) * 0.9,
+}));
+
+const TITLE = "tmp mail";
+
+const charContainer = {
+  hidden: {},
+  show: { transition: { staggerChildren: 0.05, delayChildren: 0.35 } },
+};
+
+const charVar = {
+  hidden: { opacity: 0, y: 30, filter: "blur(10px)" },
+  show: {
+    opacity: 1,
+    y: 0,
+    filter: "blur(0px)",
+    transition: { duration: 0.6, ease: EASE },
+  },
+};
+
+/** Counts up to 42:17 once mounted, then holds. */
+function CountUp() {
+  const TARGET = 42 * 60 + 17;
+  const [val, setVal] = useState(0);
+
+  useEffect(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      setVal(TARGET);
+      return;
+    }
+    let raf = 0;
+    const t0 = performance.now();
+    const tick = (t: number) => {
+      const k = Math.min(1, (t - t0 - 2200) / 1400); // starts after the phone lands
+      if (k > 0) setVal(Math.round(TARGET * (1 - Math.pow(1 - k, 3))));
+      if (k < 1) raf = requestAnimationFrame(tick);
+    };
+    raf = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(raf);
+  }, []);
+
+  const mm = String(Math.floor(val / 60)).padStart(2, "0");
+  const ss = String(val % 60).padStart(2, "0");
+  return (
+    <span className="font-mono text-sm font-bold tabular-nums text-white">
+      {mm}:{ss}
+    </span>
+  );
+}
+
+const screenItem = (delay: number) => ({
+  initial: { opacity: 0, y: 16 },
+  animate: { opacity: 1, y: 0 },
+  transition: { duration: 0.5, delay, ease: EASE },
 });
 
 export default function Hero() {
   const ref = useRef<HTMLElement | null>(null);
-  const [exit, setExit] = useState(0);
+  const { scrollYProgress } = useScroll({
+    target: ref,
+    offset: ["start start", "end start"],
+  });
 
-  // 0 at rest, 1 once the hero has scrolled away.
-  useEffect(() => {
-    let frame = 0;
-    const measure = () => {
-      const el = ref.current;
-      if (!el) return;
-      const rect = el.getBoundingClientRect();
-      setExit(Math.min(1, Math.max(0, -rect.top / (rect.height * 0.85))));
-    };
-    const onScroll = () => {
-      cancelAnimationFrame(frame);
-      frame = requestAnimationFrame(measure);
-    };
-    measure();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    window.addEventListener("resize", onScroll);
-    return () => {
-      cancelAnimationFrame(frame);
-      window.removeEventListener("scroll", onScroll);
-      window.removeEventListener("resize", onScroll);
-    };
-  }, []);
-
-  // Particles bloom mid-exit and fade as the dissolve to black completes.
-  const particleLife = 4 * exit * (1 - exit);
+  // Layered scroll depth: background lags most, phone leads.
+  const bgY = useTransform(scrollYProgress, [0, 1], [0, 120]);
+  const blobY = useTransform(scrollYProgress, [0, 1], [0, 80]);
+  const titleY = useTransform(scrollYProgress, [0, 1], [0, 50]);
+  const phoneY = useTransform(scrollYProgress, [0, 1], [0, -60]);
+  const phoneScale = useTransform(scrollYProgress, [0, 0.9], [1, 0.9]);
+  const glowFade = useTransform(scrollYProgress, [0.45, 0.95], [1, 0]);
 
   return (
     <section
       id="top"
       ref={ref}
-      className="relative h-[100svh] min-h-[680px] overflow-hidden bg-[#07050e]"
+      className="relative h-[100svh] min-h-[700px] overflow-hidden bg-[#07050e]"
     >
-      {/* Deep-purple ambience, slowly breathing */}
-      <div className="animate-bg-drift absolute inset-[-10%] bg-[radial-gradient(60%_50%_at_50%_45%,rgba(109,40,217,0.4)_0%,rgba(59,15,122,0.22)_45%,transparent_75%)]" />
-
-      {/* Wordmark + tagline, upper center */}
-      <div className="relative z-[2] flex flex-col items-center px-4 pt-24 md:pt-28 text-center">
-        <Reveal from="down">
-          <h1 className="lowercase font-semibold tracking-tight leading-none text-white text-[clamp(3rem,9vw,7rem)] [text-shadow:0_0_45px_rgba(196,181,253,0.45)]">
-            tmp mail
-          </h1>
-        </Reveal>
-        <Reveal delay={200}>
-          <p className="mt-3 text-base md:text-xl font-medium text-violet-100/85">
-            The Disposable Email App
-          </p>
-        </Reveal>
-      </div>
-
-      {/* Pulsating orb dominating the frame, dissolving into particles on exit */}
-      <div className="pointer-events-none absolute left-1/2 top-[54%] w-[min(92vw,720px)] -translate-x-1/2 -translate-y-1/2">
+      {/* Animated radial gradients + vignette + noise */}
+      <motion.div style={{ y: bgY, opacity: glowFade }} className="absolute inset-0">
+        <div className="animate-bg-drift absolute inset-[-10%] bg-[radial-gradient(85%_70%_at_50%_30%,#7c3aed_0%,#5b21b6_35%,#2e1065_65%,#0a0616_95%)]" />
+        <div className="animate-ambient absolute left-1/2 top-1/2 h-[60%] w-[70%] rounded-full bg-violet-400/20 blur-[130px]" />
+        <div className="absolute inset-0 bg-[radial-gradient(90%_85%_at_50%_45%,transparent_50%,rgba(4,2,10,0.7)_100%)]" />
         <div
-          className="animate-orb-pulse relative"
-          style={{ opacity: Math.max(0, 1 - exit * 1.4) }}
-        >
-          <div className="absolute inset-14 rounded-full bg-violet-400/25 blur-[120px]" />
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
-            src="/transparent_gif.gif"
-            alt=""
-            className="relative w-full h-auto animate-float"
-          />
-        </div>
+          aria-hidden
+          className="absolute inset-0 opacity-[0.045] mix-blend-overlay"
+          style={{ backgroundImage: NOISE }}
+        />
+      </motion.div>
 
-        {/* Geometric particles the orb dissolves into */}
-        <div className="absolute left-1/2 top-1/2" style={{ opacity: particleLife }}>
-          {PARTICLES.map((pt, i) => (
-            <span
-              key={i}
-              className="absolute bg-violet-300"
-              style={{
-                width: pt.size,
-                height: pt.size,
-                transform: `translate(${pt.x * (pt.r + exit * 280)}px, ${
-                  pt.y * (pt.r + exit * 280)
-                }px) rotate(45deg)`,
-              }}
-            />
-          ))}
-        </div>
+      {/* Soft gradient seam into the black section below */}
+      <div className="pointer-events-none absolute inset-x-0 bottom-0 z-[5] h-48 bg-gradient-to-b from-transparent via-[#07050e]/70 to-black md:h-64" />
+
+      {/* Atmospheric particles */}
+      <div className="pointer-events-none absolute inset-0">
+        {PARTICLES.map((p, i) => (
+          <span
+            key={i}
+            className="animate-particle absolute rounded-full bg-violet-200"
+            style={{
+              left: p.left,
+              top: p.top,
+              width: p.size,
+              height: p.size,
+              animationDuration: `${p.duration}s`,
+              animationDelay: `${p.delay}s`,
+            }}
+          />
+        ))}
       </div>
 
-      {/* Phone mockup — centered upright, subtle continuous zoom, cropped at the bottom */}
-      <div className="absolute left-1/2 top-[44%] z-10 -translate-x-1/2">
-        <Reveal from="scale" delay={250}>
-          <div className="animate-phone-zoom">
-            <div className="relative w-[280px] md:w-[330px] rounded-[3rem] border-[6px] border-zinc-800 bg-zinc-950 shadow-[0_40px_140px_-20px_rgba(30,10,70,0.9)] overflow-hidden">
-              {/* Notch */}
-              <div className="absolute left-1/2 top-3 z-20 h-6 w-28 -translate-x-1/2 rounded-full bg-zinc-900 border border-zinc-800" />
+      {/* Wordmark + subtitle */}
+      <motion.div
+        style={{ y: titleY }}
+        className="relative z-[2] flex flex-col items-center px-4 pt-24 text-center md:pt-28"
+      >
+        <motion.h1
+          variants={charContainer}
+          initial="hidden"
+          animate="show"
+          className="lowercase font-semibold tracking-tight leading-none text-white text-[clamp(3.5rem,12.5vw,11rem)] [text-shadow:0_0_60px_rgba(196,181,253,0.4)]"
+        >
+          {TITLE.split("").map((c, i) => (
+            <motion.span key={i} variants={charVar} className="inline-block">
+              {c === " " ? " " : c}
+            </motion.span>
+          ))}
+        </motion.h1>
+        <motion.p
+          initial={{ opacity: 0, y: 18 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.7, delay: 1.05, ease: EASE }}
+          className="mt-3 text-lg font-medium text-violet-100/85 md:text-2xl"
+        >
+          The Disposable Email App
+        </motion.p>
+      </motion.div>
 
-              {/*
-                Placeholder screen — replace this whole block with a real
-                screenshot once you have one, e.g.:
-                <Image src="/app-screen.png" alt="Tmp Mail app" width={640} height={1380} />
-              */}
-              <div className="relative h-[600px] md:h-[680px] bg-gradient-to-b from-zinc-950 via-[#120a28] to-[#1a0f3c] px-4 pt-14 pb-6 flex flex-col gap-4">
-                <div className="flex items-center justify-between">
-                  <div>
-                    <p className="text-[11px] text-zinc-500">Welcome back</p>
-                    <p className="text-sm font-semibold text-white">Your inbox is clean</p>
-                  </div>
-                  <span className="flex h-8 w-8 items-center justify-center rounded-full border border-white/10 bg-white/5 text-violet-300">
-                    <Bell size={14} />
-                  </span>
-                </div>
-
-                <div>
-                  <p className="text-[11px] uppercase tracking-widest text-violet-300/70">
-                    Your address
-                  </p>
-                  <div className="mt-1 flex items-center gap-2 rounded-xl border border-white/10 bg-white/5 p-3">
-                    <span className="flex-1 truncate font-mono text-xs text-zinc-100">
-                      brave-falcon-42@tmpmail.dev
-                    </span>
-                    <Copy size={13} className="shrink-0 text-violet-300" />
-                  </div>
-                </div>
-
-                <div className="flex items-center justify-between rounded-xl border border-white/10 bg-white/5 p-3">
-                  <span className="flex items-center gap-1.5 text-[11px] text-violet-200/70">
-                    <Clock size={12} className="text-amber-400" /> Expires in
-                  </span>
-                  <span className="font-mono text-sm font-bold text-white">42:17</span>
-                </div>
-
-                <div className="flex-1 space-y-2">
-                  {["GitHub", "Figma", "Netlify", "Vercel"].map((from, i) => (
-                    <div
-                      key={from}
-                      className="flex items-center gap-2.5 rounded-xl border border-white/10 bg-white/5 p-2.5"
-                    >
-                      <div className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-violet-500/25 text-violet-300">
-                        <Mail size={13} />
-                      </div>
-                      <div className="min-w-0">
-                        <p className="text-[11px] font-semibold text-zinc-100">{from}</p>
-                        <p className="truncate text-[10px] text-zinc-400">
-                          {i === 0 ? "Your verification code…" : "Confirm your email…"}
-                        </p>
-                      </div>
-                    </div>
-                  ))}
-                </div>
-
-                <div className="flex h-11 items-center justify-center rounded-xl bg-violet-500 text-xs font-semibold text-white">
-                  New Address
-                </div>
-              </div>
+      {/* Living blob behind the phone */}
+      <motion.div
+        style={{ y: blobY, opacity: glowFade }}
+        className="pointer-events-none absolute left-1/2 top-[52%] w-[min(94vw,760px)] -translate-x-1/2 -translate-y-1/2"
+      >
+        <div className="animate-glow-breathe absolute inset-10 rounded-full bg-violet-400/30 blur-[120px]" />
+        <motion.div
+          initial={{ opacity: 0, scale: 0.9 }}
+          animate={{ opacity: 1, scale: 1 }}
+          transition={{ duration: 1.4, delay: 0.5, ease: EASE }}
+        >
+          <div className="animate-blob-pulse">
+            <div className="animate-blob-hue">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src="/transparent_gif.gif" alt="" className="w-full h-auto" />
             </div>
           </div>
-        </Reveal>
+        </motion.div>
+      </motion.div>
+
+      {/* Phone — focal point */}
+      <div className="absolute left-1/2 top-[38%] z-10 -translate-x-1/2">
+        <motion.div style={{ y: phoneY, scale: phoneScale }}>
+          <motion.div
+            initial={{ opacity: 0, y: 100, scale: 0.85, rotate: 8 }}
+            animate={{ opacity: 1, y: 0, scale: 1, rotate: -6 }}
+            transition={{ duration: 1.1, delay: 1.2, ease: EASE }}
+          >
+            <div className="animate-float-phone">
+              <Tilt lift={6} max={7}>
+                <div className="relative w-[280px] overflow-hidden rounded-[3rem] border-[6px] border-zinc-800 bg-zinc-950 shadow-[0_50px_150px_-20px_rgba(10,4,30,0.95)] transition-shadow duration-300 hover:shadow-[0_50px_160px_-20px_rgba(139,92,246,0.6)] md:w-[330px]">
+                  {/* Glass reflection traveling across the display */}
+                  <span
+                    aria-hidden
+                    className="animate-reflection pointer-events-none absolute inset-y-[-20%] left-0 z-30 w-[45%] bg-gradient-to-r from-transparent via-white/[0.08] to-transparent"
+                  />
+                  <div className="absolute left-1/2 top-3 z-20 h-6 w-28 -translate-x-1/2 rounded-full border border-zinc-800 bg-zinc-900" />
+
+                  {/*
+                    Placeholder screen — replace with a real screenshot when ready:
+                    <Image src="/app-screen.png" alt="Tmp Mail app" width={640} height={1380} />
+                  */}
+                  <div className="flex h-[600px] flex-col gap-4 bg-gradient-to-b from-zinc-950 via-[#120a28] to-[#1a0f3c] px-4 pb-6 pt-14 md:h-[680px]">
+                    <motion.div {...screenItem(2.0)} className="flex items-center justify-between">
+                      <div>
+                        <p className="text-[11px] text-zinc-500">Welcome back</p>
+                        <p className="text-sm font-semibold text-white">Your inbox is clean</p>
+                      </div>
+                      <span className="relative flex h-8 w-8 items-center justify-center rounded-full border border-white/10 bg-white/5 text-violet-300">
+                        <Bell size={14} />
+                        <span className="absolute -right-0.5 -top-0.5 flex h-2.5 w-2.5">
+                          <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-violet-400 opacity-75" />
+                          <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-violet-400" />
+                        </span>
+                      </span>
+                    </motion.div>
+
+                    <motion.div
+                      {...screenItem(2.12)}
+                      className="relative flex items-center gap-2 overflow-hidden rounded-xl border border-white/10 bg-white/5 p-3"
+                    >
+                      <span className="animate-sheen pointer-events-none absolute inset-y-0 left-1/4 w-1/2 bg-gradient-to-r from-transparent via-white/[0.06] to-transparent" />
+                      <span className="flex-1 truncate font-mono text-xs text-zinc-100">
+                        brave-falcon-42@tmpmail.dev
+                      </span>
+                      <Copy size={13} className="shrink-0 text-violet-300" />
+                    </motion.div>
+
+                    <motion.div
+                      {...screenItem(2.24)}
+                      className="flex items-center justify-between rounded-xl border border-white/10 bg-white/5 p-3"
+                    >
+                      <span className="flex items-center gap-1.5 text-[11px] text-violet-200/70">
+                        <Clock size={12} className="text-amber-400" /> Expires in
+                      </span>
+                      <CountUp />
+                    </motion.div>
+
+                    <div className="flex-1 space-y-2">
+                      {["GitHub", "Figma", "Netlify", "Vercel"].map((from, i) => (
+                        <motion.div
+                          key={from}
+                          {...screenItem(2.36 + i * 0.12)}
+                          className="flex items-center gap-2.5 rounded-xl border border-white/10 bg-white/5 p-2.5"
+                        >
+                          <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-violet-500/25 text-violet-300">
+                            <Mail size={13} />
+                          </span>
+                          <div className="min-w-0">
+                            <p className="text-[11px] font-semibold text-zinc-100">{from}</p>
+                            <p className="truncate text-[10px] text-zinc-400">
+                              {i === 0 ? "Your verification code…" : "Confirm your email…"}
+                            </p>
+                          </div>
+                        </motion.div>
+                      ))}
+                    </div>
+                  </div>
+                </div>
+              </Tilt>
+            </div>
+          </motion.div>
+        </motion.div>
       </div>
 
-      <ScrollCue target="statement" />
+      {/* CTA card — bottom right, enters last */}
+      <motion.div
+        initial={{ opacity: 0, y: 40, scale: 0.95 }}
+        animate={{ opacity: 1, y: 0, scale: 1 }}
+        transition={{ type: "spring", stiffness: 180, damping: 20, delay: 1.7 }}
+        className="absolute bottom-6 right-4 z-20 flex items-center gap-6 rounded-2xl border border-white/15 bg-white/10 p-5 pl-6 backdrop-blur-xl shadow-lg shadow-black/30 md:right-8"
+      >
+        <div className="text-sm">
+          <p className="font-medium text-white">Get the mobile app</p>
+          <p className="mt-0.5 text-violet-100/70">Push alerts the second mail lands</p>
+        </div>
+        <div className="flex gap-2">
+          <motion.a
+            href={site.appStore}
+            animate={{ scale: [1, 1.06, 1] }}
+            transition={{ delay: 2.5, duration: 0.9, ease: "easeInOut" }}
+            whileHover={{ y: -4, scale: 1.03 }}
+            className="group relative inline-flex items-center gap-1.5 overflow-hidden rounded-full bg-white px-4 py-3 text-sm font-semibold text-zinc-950 shadow-md transition-shadow hover:shadow-[0_10px_30px_-5px_rgba(255,255,255,0.4)]"
+          >
+            <span
+              aria-hidden
+              className="pointer-events-none absolute inset-y-0 left-1/4 w-1/2 bg-gradient-to-r from-transparent via-violet-200/60 to-transparent opacity-0 group-hover:animate-sheen group-hover:opacity-100"
+            />
+            <Apple size={16} />
+            App Store
+          </motion.a>
+          <motion.a
+            href={site.playStore}
+            whileHover={{ y: -4, scale: 1.03 }}
+            className="inline-flex items-center gap-1.5 rounded-full border border-white/25 bg-white/10 px-4 py-3 text-sm font-semibold text-white backdrop-blur transition-colors hover:bg-white/20"
+          >
+            <Play size={14} className="fill-current" />
+            Google Play
+          </motion.a>
+        </div>
+      </motion.div>
 
-      {/* Dissolve to black as the hero scrolls away */}
-      <div
-        className="pointer-events-none absolute inset-0 z-20 bg-black"
-        style={{ opacity: exit }}
-      />
+      <ScrollCue target="statement" />
     </section>
   );
 }

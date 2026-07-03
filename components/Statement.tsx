@@ -155,6 +155,10 @@ export default function Statement() {
   const flying = t > 0.001 && slots !== null;
   const flightDone = t >= 0.999;
 
+  // Cross-fade out: the whole scene blurs and dims at the very end,
+  // handing off to the floating-cards section below.
+  const sceneOut = ramp(p, 0.9, 1);
+
   const lineStyle = (delay: number, hidden: string) => ({
     opacity: started ? 1 : 0,
     transform: started ? "none" : hidden,
@@ -163,7 +167,14 @@ export default function Statement() {
 
   return (
     <section id="statement" ref={sectionRef} className="relative h-[220vh] bg-black">
-      <div ref={stickyRef} className="sticky top-0 h-screen overflow-hidden">
+      <div
+        ref={stickyRef}
+        className="sticky top-0 h-screen overflow-hidden"
+        style={{
+          opacity: 1 - 0.7 * sceneOut,
+          filter: sceneOut > 0 ? `blur(${8 * sceneOut}px)` : "none",
+        }}
+      >
         {/* Glow bridging the hero's bottom edge into this section */}
         <div className="pointer-events-none absolute -top-10 left-1/2 h-48 w-[70%] -translate-x-1/2 rounded-full bg-violet-600/15 blur-[110px]" />
 
