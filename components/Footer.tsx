@@ -156,12 +156,8 @@ export default function Footer() {
                     ease: EASE,
                     scale: { delay: 1.9, duration: 0.9, ease: "easeInOut" },
                   }}
-                  className="group relative mt-6 inline-flex items-center gap-2 overflow-hidden rounded-full bg-white px-6 py-3 text-sm font-semibold text-zinc-950 shadow-md transition-shadow hover:shadow-[0_12px_35px_-5px_rgba(255,255,255,0.35)]"
+                  className="group mt-6 inline-flex items-center gap-2 rounded-full bg-white px-6 py-3 text-sm font-semibold text-zinc-950 shadow-md transition-[background-color,box-shadow] hover:bg-violet-100 hover:shadow-[0_12px_35px_-5px_rgba(255,255,255,0.35)]"
                 >
-                  <span
-                    aria-hidden
-                    className="pointer-events-none absolute inset-y-0 left-1/4 w-1/2 bg-gradient-to-r from-transparent via-violet-200/60 to-transparent opacity-0 group-hover:animate-sheen group-hover:opacity-100"
-                  />
                   Open Web App
                   <ArrowUpRight
                     size={15}

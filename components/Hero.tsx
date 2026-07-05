@@ -90,6 +90,57 @@ export default function Hero() {
   const phoneScale = useTransform(scrollYProgress, [0, 0.9], [1, 0.9]);
   const glowFade = useTransform(scrollYProgress, [0.45, 0.95], [1, 0]);
 
+  // Snap scrolling: a scroll inside the hero always resolves to the next
+  // section (down) or back to the top (up) — never parks halfway between.
+  useEffect(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+    let animating = false;
+    const snapTo = (top: number) => {
+      animating = true;
+      window.scrollTo({ top, behavior: "smooth" });
+      window.setTimeout(() => (animating = false), 900);
+    };
+    const heroHeight = () => ref.current?.offsetHeight ?? window.innerHeight;
+
+    const onWheel = (e: WheelEvent) => {
+      const h = heroHeight();
+      if (animating) {
+        if (window.scrollY < h) e.preventDefault();
+        return;
+      }
+      if (window.scrollY >= h - 1) return;
+      if (e.deltaY > 2) {
+        e.preventDefault();
+        snapTo(h);
+      } else if (e.deltaY < -2 && window.scrollY > 0) {
+        e.preventDefault();
+        snapTo(0);
+      }
+    };
+
+    // Touch / keyboard / scrollbar fallback: when a scroll settles inside
+    // the hero, finish it toward the nearest edge.
+    let settle = 0;
+    const onScroll = () => {
+      if (animating) return;
+      window.clearTimeout(settle);
+      settle = window.setTimeout(() => {
+        const h = heroHeight();
+        const y = window.scrollY;
+        if (y > 8 && y < h - 8) snapTo(y > h * 0.25 ? h : 0);
+      }, 150);
+    };
+
+    window.addEventListener("wheel", onWheel, { passive: false });
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => {
+      window.removeEventListener("wheel", onWheel);
+      window.removeEventListener("scroll", onScroll);
+      window.clearTimeout(settle);
+    };
+  }, []);
+
   return (
     <section
       id="top"
@@ -137,7 +188,7 @@ export default function Hero() {
           variants={charContainer}
           initial="hidden"
           animate="show"
-          className="lowercase font-semibold tracking-tight leading-none text-white font-[family-name:var(--font-space-grotesk)] text-[clamp(3.5rem,12.5vw,11rem)] [text-shadow:0_0_60px_rgba(196,181,253,0.4)]"
+          className="lowercase font-semibold tracking-tight leading-none text-white font-[family-name:var(--font-space-grotesk)] text-[clamp(3.25rem,9.5vw,8rem)] [text-shadow:0_0_60px_rgba(196,181,253,0.4)]"
         >
           {TITLE.split("").map((c, i) => (
             <motion.span key={i} variants={charVar} className="inline-block">
@@ -178,7 +229,7 @@ export default function Hero() {
       </motion.div>
 
       {/* Phone — focal point */}
-      <div className="absolute left-1/2 top-[38%] z-10 -translate-x-1/2">
+      <div className="absolute left-1/2 top-[45%] z-10 -translate-x-1/2">
         <motion.div style={{ y: phoneY, scale: phoneScale }}>
           <motion.div
             initial={{ opacity: 0, y: 100, scale: 0.85, rotate: 8 }}
@@ -187,19 +238,19 @@ export default function Hero() {
           >
             <div className="animate-float-phone">
               <Tilt lift={6} max={7}>
-                <div className="relative w-[280px] overflow-hidden rounded-[3rem] border-[6px] border-zinc-800 bg-zinc-950 shadow-[0_50px_150px_-20px_rgba(10,4,30,0.95)] transition-shadow duration-300 hover:shadow-[0_50px_160px_-20px_rgba(139,92,246,0.6)] md:w-[330px]">
+                <div className="relative w-[230px] overflow-hidden rounded-[2.5rem] border-[5px] border-zinc-800 bg-zinc-950 shadow-[0_50px_150px_-20px_rgba(10,4,30,0.95)] transition-shadow duration-300 hover:shadow-[0_50px_160px_-20px_rgba(139,92,246,0.6)] md:w-[270px]">
                   {/* Glass reflection traveling across the display */}
                   <span
                     aria-hidden
                     className="animate-reflection pointer-events-none absolute inset-y-[-20%] left-0 z-30 w-[45%] bg-gradient-to-r from-transparent via-white/[0.08] to-transparent"
                   />
-                  <div className="absolute left-1/2 top-3 z-20 h-6 w-28 -translate-x-1/2 rounded-full border border-zinc-800 bg-zinc-900" />
+                  <div className="absolute left-1/2 top-2.5 z-20 h-5 w-24 -translate-x-1/2 rounded-full border border-zinc-800 bg-zinc-900" />
 
                   {/*
                     Placeholder screen — replace with a real screenshot when ready:
                     <Image src="/app-screen.png" alt="Tmp Mail app" width={640} height={1380} />
                   */}
-                  <div className="flex h-[600px] flex-col gap-4 bg-gradient-to-b from-zinc-950 via-[#120a28] to-[#1a0f3c] px-4 pb-6 pt-14 md:h-[680px]">
+                  <div className="flex h-[490px] flex-col gap-3 bg-gradient-to-b from-zinc-950 via-[#120a28] to-[#1a0f3c] px-3.5 pb-5 pt-12 md:h-[550px]">
                     <motion.div {...screenItem(2.0)} className="flex items-center justify-between">
                       <div>
                         <p className="text-[11px] text-zinc-500">Welcome back</p>
@@ -267,9 +318,9 @@ export default function Hero() {
         initial={{ opacity: 0, y: 40, scale: 0.95 }}
         animate={{ opacity: 1, y: 0, scale: 1 }}
         transition={{ type: "spring", stiffness: 180, damping: 20, delay: 1.7 }}
-        className="absolute bottom-6 right-4 z-20 flex items-center gap-6 rounded-2xl border border-white/15 bg-white/10 p-5 pl-6 backdrop-blur-xl shadow-lg shadow-black/30 md:right-8"
+        className="absolute bottom-6 right-4 z-20 flex items-center gap-4 rounded-2xl border border-white/15 bg-white/10 p-3 pl-4 backdrop-blur-xl shadow-lg shadow-black/30 md:right-8"
       >
-        <div className="text-sm">
+        <div className="text-xs">
           <p className="font-medium text-white">Get the mobile app</p>
           <p className="mt-0.5 text-violet-100/70">Push alerts the second mail lands</p>
         </div>
@@ -279,21 +330,17 @@ export default function Hero() {
             animate={{ scale: [1, 1.06, 1] }}
             transition={{ delay: 2.5, duration: 0.9, ease: "easeInOut" }}
             whileHover={{ y: -4, scale: 1.03 }}
-            className="group relative inline-flex items-center gap-1.5 overflow-hidden rounded-full bg-white px-4 py-3 text-sm font-semibold text-zinc-950 shadow-md transition-shadow hover:shadow-[0_10px_30px_-5px_rgba(255,255,255,0.4)]"
+            className="inline-flex items-center gap-1.5 rounded-full bg-white px-3.5 py-2 text-xs font-semibold text-zinc-950 shadow-md transition-[background-color,box-shadow] hover:bg-violet-100 hover:shadow-[0_10px_30px_-5px_rgba(255,255,255,0.4)]"
           >
-            <span
-              aria-hidden
-              className="pointer-events-none absolute inset-y-0 left-1/4 w-1/2 bg-gradient-to-r from-transparent via-violet-200/60 to-transparent opacity-0 group-hover:animate-sheen group-hover:opacity-100"
-            />
-            <Apple size={16} />
+            <Apple size={14} />
             App Store
           </motion.a>
           <motion.a
             href={site.playStore}
             whileHover={{ y: -4, scale: 1.03 }}
-            className="inline-flex items-center gap-1.5 rounded-full border border-white/25 bg-white/10 px-4 py-3 text-sm font-semibold text-white backdrop-blur transition-colors hover:bg-white/20"
+            className="inline-flex items-center gap-1.5 rounded-full border border-white/25 bg-white/10 px-3.5 py-2 text-xs font-semibold text-white backdrop-blur transition-colors hover:bg-white/20"
           >
-            <Play size={14} className="fill-current" />
+            <Play size={12} className="fill-current" />
             Google Play
           </motion.a>
         </div>
