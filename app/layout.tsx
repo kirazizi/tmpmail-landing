@@ -1,11 +1,16 @@
 import type { Metadata } from "next";
-import { DM_Sans, Playfair_Display, Space_Grotesk } from "next/font/google";
+import { DM_Sans, Inter, Playfair_Display, Space_Grotesk } from "next/font/google";
 import "./globals.css";
 
 const dmSans = DM_Sans({ subsets: ["latin"], display: "swap" });
 const spaceGrotesk = Space_Grotesk({
   subsets: ["latin"],
   variable: "--font-space-grotesk",
+  display: "swap",
+});
+const inter = Inter({
+  subsets: ["latin"],
+  variable: "--font-inter",
   display: "swap",
 });
 const playfair = Playfair_Display({
@@ -37,7 +42,7 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body
-        className={`${dmSans.className} ${playfair.variable} ${spaceGrotesk.variable} bg-zinc-950 text-zinc-100 antialiased`}
+        className={`${dmSans.className} ${playfair.variable} ${spaceGrotesk.variable} ${inter.variable} bg-zinc-950 text-zinc-100 antialiased`}
       >
         {children}
       </body>

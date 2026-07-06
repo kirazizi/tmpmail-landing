@@ -3,6 +3,12 @@
 import { motion, useMotionValue, useSpring, useTransform } from "framer-motion";
 import { ArrowUpRight } from "lucide-react";
 import { site } from "@/lib/site";
+import { smoothScrollToHash } from "@/lib/smoothScroll";
+
+const onAnchorClick = (e: React.MouseEvent<HTMLAnchorElement>, href: string) => {
+  e.preventDefault();
+  smoothScrollToHash(href);
+};
 
 const EASE = [0.22, 1, 0.36, 1] as const;
 const inView = { once: true, margin: "-10%" as const };
@@ -121,6 +127,7 @@ export default function Footer() {
                     key={l.label}
                     variants={fadeUp}
                     href={l.href}
+                    onClick={(e) => !l.external && onAnchorClick(e, l.href)}
                     {...(l.external ? { target: "_blank", rel: "noreferrer" } : {})}
                     className="nav-link transition-[color,transform] duration-300 hover:-translate-y-0.5 hover:text-white"
                   >

@@ -3,6 +3,13 @@
 import Image from "next/image";
 import { motion } from "framer-motion";
 import { site } from "@/lib/site";
+import { smoothScrollToHash } from "@/lib/smoothScroll";
+
+const onAnchorClick = (e: React.MouseEvent<HTMLAnchorElement>, href: string) => {
+  if (!href.startsWith("#")) return;
+  e.preventDefault();
+  smoothScrollToHash(href);
+};
 
 const LINKS = [
   { href: "#how", label: "How it works" },
@@ -33,7 +40,12 @@ export default function Nav() {
         variants={{ show: { transition: { staggerChildren: 0.08, delayChildren: 0.25 } } }}
         className="flex items-center gap-1 rounded-full border border-white/15 bg-white/10 p-1.5 pl-3 backdrop-blur-xl shadow-lg shadow-black/20"
       >
-        <motion.a variants={item} href="#top" className="flex items-center gap-2 pr-2">
+        <motion.a
+          variants={item}
+          href="#top"
+          onClick={(e) => onAnchorClick(e, "#top")}
+          className="flex items-center gap-2 pr-2"
+        >
           <Image
             src="/logo-white.png"
             alt="Tmp Mail logo"
@@ -46,6 +58,7 @@ export default function Nav() {
             key={link.href}
             variants={item}
             href={link.href}
+            onClick={(e) => onAnchorClick(e, link.href)}
             className="nav-link hidden sm:block rounded-full px-4 py-2 text-sm text-white/70 transition-colors duration-300 hover:text-white"
           >
             {link.label}

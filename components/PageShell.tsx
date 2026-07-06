@@ -101,10 +101,10 @@ function Preloader({ onDone }: { onDone: () => void }) {
         {progress}
       </motion.p>
 
-      {/* Hairline progress along the bottom edge */}
-      <div className="absolute inset-x-0 bottom-0 h-px bg-white/10">
+      {/* Progress bar along the bottom edge */}
+      <div className="absolute inset-x-0 bottom-0 h-1.5 bg-white/10 md:h-2">
         <div
-          className="h-full origin-left bg-gradient-to-r from-violet-500 via-fuchsia-400 to-violet-300 transition-transform duration-100 ease-out"
+          className="h-full origin-left bg-gradient-to-r from-violet-500 via-fuchsia-400 to-violet-300 shadow-[0_0_16px_2px_rgba(167,139,250,0.7)] transition-transform duration-100 ease-out"
           style={{ transform: `scaleX(${progress / 100})` }}
         />
       </div>

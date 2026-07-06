@@ -87,7 +87,13 @@ html {
   .animate-breathe,
   .animate-sheen,
   .animate-ambient,
-  .animate-bounce {
+  .animate-bounce,
+  .animate-nf-twinkle,
+  .animate-nf-particle-drift,
+  .animate-nf-orb-drift,
+  .animate-nf-float-outline-a,
+  .animate-nf-float-outline-b,
+  .animate-nf-float-404 {
     animation: none !important;
   }
 }
@@ -647,5 +653,103 @@ html {
   opacity: 0;
   animation: row-in 0.7s cubic-bezier(0.22, 1, 0.36, 1) forwards;
   animation-delay: var(--row-delay, 0ms);
+}
+
+/* ---------- 404 page ---------- */
+
+/* Star twinkle: each star sets --peak (its own max opacity) inline */
+@keyframes nf-twinkle {
+  0%,
+  100% {
+    opacity: calc(var(--peak, 1) * 0.2);
+    transform: scale(0.8);
+  }
+  50% {
+    opacity: var(--peak, 1);
+    transform: scale(1.15);
+  }
+}
+
+.animate-nf-twinkle {
+  animation: nf-twinkle 4s ease-in-out infinite;
+}
+
+/* Particle drift: each particle sets its own --dx/--dy travel vector */
+@keyframes nf-particle-drift {
+  0% {
+    transform: translate(0, 0);
+    opacity: 0;
+  }
+  15%,
+  85% {
+    opacity: 0.5;
+  }
+  100% {
+    transform: translate(var(--dx, 60px), var(--dy, -60px));
+    opacity: 0;
+  }
+}
+
+.animate-nf-particle-drift {
+  animation: nf-particle-drift 20s ease-in-out infinite;
+}
+
+/* Orb drift: each orb sets its own --dx/--dy/--s for a unique slow path */
+@keyframes nf-orb-drift {
+  0%,
+  100% {
+    transform: translate(0, 0) scale(1);
+  }
+  50% {
+    transform: translate(var(--dx, 40px), var(--dy, -30px)) scale(var(--s, 1.08));
+  }
+}
+
+.animate-nf-orb-drift {
+  animation: nf-orb-drift 30s ease-in-out infinite;
+}
+
+/* Outlined "404" ghost layers — slow independent float, offset from the main glyph */
+@keyframes nf-float-outline-a {
+  0%,
+  100% {
+    transform: translate(var(--ox, -8px), var(--oy, -6px));
+  }
+  50% {
+    transform: translate(calc(var(--ox, -8px) - 6px), calc(var(--oy, -6px) + 8px));
+  }
+}
+
+@keyframes nf-float-outline-b {
+  0%,
+  100% {
+    transform: translate(var(--ox, 10px), var(--oy, 8px));
+  }
+  50% {
+    transform: translate(calc(var(--ox, 10px) + 8px), calc(var(--oy, 8px) - 6px));
+  }
+}
+
+.animate-nf-float-outline-a {
+  animation: nf-float-outline-a 10s ease-in-out infinite;
+}
+
+.animate-nf-float-outline-b {
+  animation: nf-float-outline-b 13s ease-in-out infinite;
+}
+
+/* Main "404" gentle perpetual float */
+@keyframes nf-float-404 {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+.animate-nf-float-404 {
+  animation: nf-float-404 4.5s ease-in-out infinite;
 }
 
