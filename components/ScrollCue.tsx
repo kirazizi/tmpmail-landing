@@ -22,7 +22,7 @@ export default function ScrollCue({ target }: { target: string }) {
       className="absolute inset-x-0 bottom-6 z-[1] flex flex-col items-center gap-1.5 text-violet-200/70 transition-opacity hover:text-white"
     >
       <span className="text-[11px] uppercase tracking-[0.2em]">Scroll</span>
-      <ChevronDown size={18} className="animate-bounce" />
+      <ChevronDown size="1.125rem" className="animate-bounce" />
     </a>
   );
 }

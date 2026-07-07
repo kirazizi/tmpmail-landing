@@ -115,9 +115,9 @@ function FeatureCard({
   sheenDelay: number;
 }) {
   return (
-    <CardShell sheenDelay={sheenDelay} className="w-[250px]">
+    <CardShell sheenDelay={sheenDelay} className="w-[15.625rem]">
       <span className="flex h-11 w-11 items-center justify-center rounded-full border border-white/20 bg-white/5 text-violet-200">
-        <Icon size={18} className={iconAnim} />
+        <Icon size="1.125rem" className={iconAnim} />
       </span>
       <h3 className="mt-4 text-base font-semibold leading-snug text-white">{title}</h3>
       <p className="mt-1.5 text-[13px] leading-relaxed text-zinc-400">{text}</p>
@@ -137,10 +137,10 @@ function EmailCard({
   sheenDelay: number;
 }) {
   return (
-    <CardShell sheenDelay={sheenDelay} className="w-[260px] !p-5">
+    <CardShell sheenDelay={sheenDelay} className="w-[16.25rem] !p-5">
       <div className="flex items-center gap-2.5">
         <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-violet-500/25 text-violet-300">
-          <Mail size={14} className="animate-icon-bob" />
+          <Mail size="0.875rem" className="animate-icon-bob" />
         </span>
         <div className="min-w-0">
           <p className="text-xs font-semibold text-white">{from}</p>
@@ -166,7 +166,7 @@ function AvatarCard({
   small?: boolean;
 }) {
   return (
-    <CardShell className={small ? "w-[170px] !p-4" : "w-[210px] !p-5"}>
+    <CardShell className={small ? "w-[10.625rem] !p-4" : "w-[13.125rem] !p-5"}>
       <div className="flex items-center gap-3">
         <span
           className={`animate-icon-bob flex shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-violet-400 to-fuchsia-500 font-bold text-zinc-950 ${
@@ -188,10 +188,10 @@ function AvatarCard({
 
 function NotifCard() {
   return (
-    <CardShell className="w-[240px] !p-4">
+    <CardShell className="w-[15rem] !p-4">
       <div className="flex items-center gap-3">
         <span className="relative flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-white/10 bg-white/5 text-violet-300">
-          <Bell size={15} className="animate-icon-swing" />
+          <Bell size="0.9375rem" className="animate-icon-swing" />
           <span className="absolute -right-0.5 -top-0.5 flex h-2.5 w-2.5">
             <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-violet-400 opacity-75" />
             <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-violet-400" />
@@ -208,7 +208,7 @@ function NotifCard() {
 
 function AnalyticsCard() {
   return (
-    <CardShell sheenDelay={5} className="w-[230px] !p-5">
+    <CardShell sheenDelay={5} className="w-[14.375rem] !p-5">
       <p className="text-[11px] uppercase tracking-widest text-zinc-500">Spam reaching you</p>
       <div className="mt-2 flex items-end justify-between gap-3">
         <BlockedPercent />
@@ -230,10 +230,10 @@ function AnalyticsCard() {
 
 function SecurityCard() {
   return (
-    <CardShell sheenDelay={7} className="w-[230px] !p-5">
+    <CardShell sheenDelay={7} className="w-[14.375rem] !p-5">
       <div className="flex items-center gap-3">
         <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-emerald-500/15 text-emerald-400">
-          <ShieldCheck size={18} className="animate-icon-pulse" />
+          <ShieldCheck size="1.125rem" className="animate-icon-pulse" />
         </span>
         <div>
           <p className="text-sm font-semibold text-white">Zero-trace</p>
@@ -246,10 +246,10 @@ function SecurityCard() {
 
 function SuccessCard() {
   return (
-    <CardShell className="w-[190px] !p-4">
+    <CardShell className="w-[11.875rem] !p-4">
       <div className="flex items-center gap-2.5">
         <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-emerald-400 text-zinc-950">
-          <Check size={14} className="animate-icon-pulse" />
+          <Check size="0.875rem" className="animate-icon-pulse" />
         </span>
         <div>
           <p className="text-xs font-semibold text-white">Code copied</p>
@@ -277,7 +277,7 @@ function PushBadge() {
         style={{ animationDelay: "4.5s" }}
       />
       <span className="flex h-11 w-11 items-center justify-center rounded-full bg-zinc-950/80 text-violet-300">
-        <BellRing size={18} className="animate-icon-swing" />
+        <BellRing size="1.125rem" className="animate-icon-swing" />
       </span>
       <p className="animate-breathe mt-3 rounded-full bg-zinc-950/70 px-3 py-1 text-center text-[11px] font-semibold text-white">
         Push Alerts
@@ -303,9 +303,9 @@ type CardDef = {
 const CARDS: CardDef[] = [
   { left: "3%", top: "6%", depth: 1.1, driftX: -24, drift: "animate-card-drift-a", dur: "6s", mobile: true,
     node: (
-      <CardShell className="w-[190px]">
+      <CardShell className="w-[11.875rem]">
         <span className="flex h-10 w-10 items-center justify-center rounded-full bg-violet-400 text-zinc-950">
-          <Check size={18} className="animate-icon-pulse" />
+          <Check size="1.125rem" className="animate-icon-pulse" />
         </span>
         <SpamCounter />
         <p className="text-sm text-zinc-500">in your real inbox</p>

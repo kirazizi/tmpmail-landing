@@ -7,7 +7,7 @@ const DIGITS = ["4", "0", "4"];
 
 const digitClass = (i: number, variant: "main" | "ghost") =>
   [
-    "select-none font-black leading-[0.85] text-[clamp(180px,24vw,420px)]",
+    "select-none font-black leading-[0.85] text-[clamp(11.25rem,24vw,26.25rem)]",
     i > 0 && "-ml-[0.1em]",
     i === 1 && "-translate-y-[0.06em]",
     variant === "main"

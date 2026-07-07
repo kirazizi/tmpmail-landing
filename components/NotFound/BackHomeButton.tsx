@@ -21,7 +21,7 @@ export default function BackHomeButton() {
       whileTap={{ scale: 0.97 }}
       className="inline-flex items-center gap-2 rounded-[16px] bg-white/90 px-[34px] py-[14px] text-sm font-semibold text-zinc-900 shadow-[0_8px_30px_-8px_rgba(255,255,255,0.35)] backdrop-blur-md transition-shadow duration-300"
     >
-      <ArrowLeft size={16} />
+      <ArrowLeft size="1rem" />
       Back to Home
     </MotionLink>
   );

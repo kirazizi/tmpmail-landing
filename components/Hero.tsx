@@ -2,7 +2,8 @@
 
 import { useEffect, useRef, useState } from "react";
 import { motion, useScroll, useTransform } from "framer-motion";
-import { Apple, Bell, Clock, Copy, Mail, Play } from "lucide-react";
+import { Bell, Clock, Copy, Mail, Play } from "lucide-react";
+import Image from "next/image";
 import Tilt from "@/components/Tilt";
 import Globe from "@/components/Globe";
 import ScrollCue from "@/components/ScrollCue";
@@ -145,12 +146,12 @@ export default function Hero() {
     <section
       id="top"
       ref={ref}
-      className="relative h-[100svh] min-h-[700px] overflow-hidden bg-[#07050e]"
+      className="relative h-[100svh] min-h-[43.75rem] overflow-hidden bg-[#07050e]"
     >
       {/* Deep-space base: faint violet nebula high, black at the edges */}
       <motion.div style={{ y: bgY, opacity: glowFade }} className="absolute inset-0">
         <div className="absolute inset-[-10%] bg-[radial-gradient(70%_55%_at_50%_0%,#1c0f3a_0%,#0b0618_50%,#050208_100%)]" />
-        <div className="animate-ambient absolute left-1/2 top-[8%] h-[40%] w-[70%] rounded-full bg-violet-700/15 blur-[130px]" />
+        <div className="animate-ambient absolute left-1/2 top-[8%] h-[40%] w-[70%] rounded-full bg-violet-700/15 blur-[8.125rem]" />
         <div
           aria-hidden
           className="absolute inset-0 opacity-[0.05] mix-blend-overlay"
@@ -209,7 +210,7 @@ export default function Hero() {
       {/* Dotted Earth rising from the bottom — atmosphere rim + rotating dot globe */}
       <motion.div
         style={{ y: blobY, opacity: glowFade }}
-        className="pointer-events-none absolute left-1/2 top-[42%] z-[1] w-[min(125vw,1150px)] -translate-x-1/2"
+        className="pointer-events-none absolute left-1/2 top-[42%] z-[1] w-[min(125vw,71.875rem)] -translate-x-1/2"
       >
         <motion.div
           initial={{ opacity: 0, scale: 0.93, y: 80 }}
@@ -218,7 +219,7 @@ export default function Hero() {
           className="relative aspect-square"
         >
           {/* Halo bloom behind the sphere */}
-          <div className="animate-glow-breathe absolute inset-[-6%] rounded-full bg-violet-600/25 blur-[140px]" />
+          <div className="animate-glow-breathe absolute inset-[-6%] rounded-full bg-violet-600/25 blur-[8.75rem]" />
           {/* Atmosphere: dark body with a glowing violet rim */}
           <div className="absolute inset-0 rounded-full bg-[radial-gradient(closest-side,rgba(15,7,36,0.94)_58%,rgba(76,29,149,0.5)_86%,rgba(167,139,250,0.85)_97.5%,transparent_101%)] shadow-[0_-30px_140px_-10px_rgba(139,92,246,0.5)]" />
           {/* Rotating dotted continents */}
@@ -238,7 +239,7 @@ export default function Hero() {
           >
             <div className="animate-float-phone">
               <Tilt lift={6} max={7}>
-                <div className="relative w-[230px] overflow-hidden rounded-[2.5rem] border-[5px] border-zinc-800 bg-zinc-950 shadow-[0_50px_150px_-20px_rgba(10,4,30,0.95)] transition-shadow duration-300 hover:shadow-[0_50px_160px_-20px_rgba(139,92,246,0.6)] md:w-[270px]">
+                <div className="relative w-[14.375rem] overflow-hidden rounded-[2.5rem] border-[5px] border-zinc-800 bg-zinc-950 shadow-[0_50px_150px_-20px_rgba(10,4,30,0.95)] transition-shadow duration-300 hover:shadow-[0_50px_160px_-20px_rgba(139,92,246,0.6)] md:w-[16.875rem]">
                   {/* Glass reflection traveling across the display */}
                   <span
                     aria-hidden
@@ -250,14 +251,14 @@ export default function Hero() {
                     Placeholder screen — replace with a real screenshot when ready:
                     <Image src="/app-screen.png" alt="Tmp Mail app" width={640} height={1380} />
                   */}
-                  <div className="flex h-[490px] flex-col gap-3 bg-gradient-to-b from-zinc-950 via-[#120a28] to-[#1a0f3c] px-3.5 pb-5 pt-12 md:h-[550px]">
+                  <div className="flex h-[30.625rem] flex-col gap-3 bg-gradient-to-b from-zinc-950 via-[#120a28] to-[#1a0f3c] px-3.5 pb-5 pt-12 md:h-[34.375rem]">
                     <motion.div {...screenItem(2.0)} className="flex items-center justify-between">
                       <div>
                         <p className="text-[11px] text-zinc-500">Welcome back</p>
                         <p className="text-sm font-semibold text-white">Your inbox is clean</p>
                       </div>
                       <span className="relative flex h-8 w-8 items-center justify-center rounded-full border border-white/10 bg-white/5 text-violet-300">
-                        <Bell size={14} />
+                        <Bell size="0.875rem" />
                         <span className="absolute -right-0.5 -top-0.5 flex h-2.5 w-2.5">
                           <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-violet-400 opacity-75" />
                           <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-violet-400" />
@@ -273,7 +274,7 @@ export default function Hero() {
                       <span className="flex-1 truncate font-mono text-xs text-zinc-100">
                         brave-falcon-42@tmpmail.dev
                       </span>
-                      <Copy size={13} className="shrink-0 text-violet-300" />
+                      <Copy size="0.8125rem" className="shrink-0 text-violet-300" />
                     </motion.div>
 
                     <motion.div
@@ -281,7 +282,7 @@ export default function Hero() {
                       className="flex items-center justify-between rounded-xl border border-white/10 bg-white/5 p-3"
                     >
                       <span className="flex items-center gap-1.5 text-[11px] text-violet-200/70">
-                        <Clock size={12} className="text-amber-400" /> Expires in
+                        <Clock size="0.75rem" className="text-amber-400" /> Expires in
                       </span>
                       <CountUp />
                     </motion.div>
@@ -294,7 +295,7 @@ export default function Hero() {
                           className="flex items-center gap-2.5 rounded-xl border border-white/10 bg-white/5 p-2.5"
                         >
                           <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-violet-500/25 text-violet-300">
-                            <Mail size={13} />
+                            <Mail size="0.8125rem" />
                           </span>
                           <div className="min-w-0">
                             <p className="text-[11px] font-semibold text-zinc-100">{from}</p>
@@ -332,7 +333,7 @@ export default function Hero() {
             whileHover={{ y: -4, scale: 1.03 }}
             className="inline-flex items-center gap-1.5 rounded-full bg-white px-3.5 py-2 text-xs font-semibold text-zinc-950 shadow-md transition-[background-color,box-shadow] hover:bg-violet-100 hover:shadow-[0_10px_30px_-5px_rgba(255,255,255,0.4)]"
           >
-            <Apple size={14} />
+            <Image src="/apple_1240942.png" alt="" width={24} height={24} />
             App Store
           </motion.a>
           <motion.a
@@ -340,7 +341,7 @@ export default function Hero() {
             whileHover={{ y: -4, scale: 1.03 }}
             className="inline-flex items-center gap-1.5 rounded-full border border-white/25 bg-white/10 px-3.5 py-2 text-xs font-semibold text-white backdrop-blur transition-colors hover:bg-white/20"
           >
-            <Play size={12} className="fill-current" />
+            <Play size="0.75rem" className="fill-current" />
             Google Play
           </motion.a>
         </div>

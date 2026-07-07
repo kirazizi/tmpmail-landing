@@ -3,7 +3,6 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { motion } from "framer-motion";
 import {
-  Apple,
   ArrowUpRight,
   Bell,
   Clock,
@@ -13,6 +12,7 @@ import {
   Play,
   Search,
 } from "lucide-react";
+import Image from "next/image";
 import { Parallax } from "@/components/motion";
 import Tilt from "@/components/Tilt";
 import { site } from "@/lib/site";
@@ -136,7 +136,7 @@ function Ripples() {
       whileInView={{ opacity: 1, scale: 1 }}
       viewport={inView}
       transition={{ duration: 1.2, ease: EASE }}
-      className="pointer-events-none absolute right-[-10%] top-[-30%] h-[700px] w-[700px]"
+      className="pointer-events-none absolute right-[-10%] top-[-30%] h-[43.75rem] w-[43.75rem]"
     >
       {[0, 1, 2].map((i) => (
         <div
@@ -229,13 +229,20 @@ export default function Showcase() {
                     {[
                       {
                         href: site.appStore,
-                        icon: <Apple size={18} />,
+                        icon: (
+                          <Image
+                            src="/apple_1240942.png"
+                            alt=""
+                            width={32}
+                            height={32}
+                          />
+                        ),
                         label: "App Store",
                         cls: "bg-white text-zinc-950 hover:bg-violet-100",
                       },
                       {
                         href: site.playStore,
-                        icon: <Play size={16} className="fill-current" />,
+                        icon: <Play size="1rem" className="fill-current" />,
                         label: "Google Play",
                         cls: "border border-white/25 bg-white/10 text-white backdrop-blur hover:bg-white/20",
                       },
@@ -265,7 +272,7 @@ export default function Showcase() {
                 {/* Phone mockup — delayed entrance, float, tilt, reflections */}
                 <Parallax speed={0.06} className="relative flex justify-center md:justify-end md:pr-20">
                   {/* Ambient glow behind the phone */}
-                  <div className="animate-glow-breathe pointer-events-none absolute right-[8%] top-1/2 h-[380px] w-[320px] -translate-y-1/2 rounded-full bg-violet-400/30 blur-[100px]" />
+                  <div className="animate-glow-breathe pointer-events-none absolute right-[8%] top-1/2 h-[23.75rem] w-[20rem] -translate-y-1/2 rounded-full bg-violet-400/30 blur-[6.25rem]" />
 
                   <motion.div
                     initial={{ opacity: 0, y: 80, scale: 0.9, rotate: 3 }}
@@ -276,10 +283,10 @@ export default function Showcase() {
                   >
                     <div className="animate-float-phone">
                       <Tilt>
-                        <div className="relative w-[270px] overflow-hidden rounded-[3rem] border-[6px] border-zinc-800 bg-zinc-950 shadow-[0_40px_120px_-20px_rgba(0,0,0,0.8)] transition-shadow duration-300 hover:shadow-[0_40px_140px_-20px_rgba(139,92,246,0.55)]">
+                        <div className="relative w-[16.875rem] overflow-hidden rounded-[3rem] border-[6px] border-zinc-800 bg-zinc-950 shadow-[0_40px_120px_-20px_rgba(0,0,0,0.8)] transition-shadow duration-300 hover:shadow-[0_40px_140px_-20px_rgba(139,92,246,0.55)]">
                           <Reflection />
                           <div className="absolute left-1/2 top-3 z-20 h-6 w-24 -translate-x-1/2 rounded-full border border-zinc-800 bg-zinc-900" />
-                          <div className="flex h-[520px] flex-col gap-3 bg-gradient-to-b from-zinc-950 via-[#120a28] to-[#1a0f3c] px-4 pb-6 pt-12">
+                          <div className="flex h-[32.5rem] flex-col gap-3 bg-gradient-to-b from-zinc-950 via-[#120a28] to-[#1a0f3c] px-4 pb-6 pt-12">
                             <motion.div
                               initial={{ opacity: 0, y: 16 }}
                               whileInView={{ opacity: 1, y: 0 }}
@@ -294,7 +301,7 @@ export default function Showcase() {
                                 </p>
                               </div>
                               <span className="relative flex h-8 w-8 items-center justify-center rounded-full border border-white/10 bg-white/5 text-violet-300">
-                                <Bell size={14} />
+                                <Bell size="0.875rem" />
                                 <span className="absolute -right-0.5 -top-0.5 flex h-2.5 w-2.5">
                                   <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-violet-400 opacity-75" />
                                   <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-violet-400" />
@@ -313,7 +320,7 @@ export default function Showcase() {
                               <span className="flex-1 truncate font-mono text-xs text-zinc-100">
                                 brave-falcon-42@tmpmail.dev
                               </span>
-                              <Copy size={13} className="shrink-0 text-violet-300" />
+                              <Copy size="0.8125rem" className="shrink-0 text-violet-300" />
                             </motion.div>
 
                             <motion.div
@@ -324,7 +331,7 @@ export default function Showcase() {
                               className="flex items-center justify-between rounded-xl border border-white/10 bg-white/5 p-3"
                             >
                               <span className="flex items-center gap-1.5 text-[11px] text-violet-200/70">
-                                <Clock size={12} className="text-amber-400" /> Expires in
+                                <Clock size="0.75rem" className="text-amber-400" /> Expires in
                               </span>
                               <CountUpTimer className="font-mono text-sm font-bold text-white" />
                             </motion.div>
@@ -340,7 +347,7 @@ export default function Showcase() {
                                   className="flex items-center gap-2.5 rounded-xl border border-white/10 bg-white/5 p-2.5"
                                 >
                                   <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-violet-500/25 text-violet-300">
-                                    <Mail size={13} />
+                                    <Mail size="0.8125rem" />
                                   </span>
                                   <div className="min-w-0">
                                     <p className="text-[11px] font-semibold text-zinc-100">
@@ -407,7 +414,7 @@ export default function Showcase() {
                   >
                     Open Web App
                     <ArrowUpRight
-                      size={16}
+                      size="1rem"
                       className="transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
                     />
                   </motion.a>
@@ -432,7 +439,7 @@ export default function Showcase() {
                         <span className="h-2.5 w-2.5 rounded-full bg-zinc-700" />
                       </span>
                       <span className="flex items-center gap-2 rounded-full bg-black/40 px-3 py-1 text-[11px] text-zinc-400">
-                        <Globe size={11} className="text-violet-300" />
+                        <Globe size="0.6875rem" className="text-violet-300" />
                         tmpmail.dev
                       </span>
                     </div>
@@ -442,7 +449,7 @@ export default function Showcase() {
                           Welcome back<span className="text-zinc-500"> — inbox live</span>
                         </h3>
                         <span className="flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-3 py-1.5 text-[11px] text-zinc-400">
-                          <Search size={12} /> Search messages
+                          <Search size="0.75rem" /> Search messages
                         </span>
                       </div>
                       <div className="mt-5 grid grid-cols-3 gap-3">
@@ -494,7 +501,7 @@ export default function Showcase() {
                             }`}
                           >
                             <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-violet-500/25 text-violet-300">
-                              <Mail size={14} />
+                              <Mail size="0.875rem" />
                             </span>
                             <div className="min-w-0 flex-1">
                               <p className="text-xs font-semibold text-zinc-100">{m.from}</p>

@@ -4,6 +4,20 @@ html {
   scroll-padding-top: 5rem;
 }
 
+/*
+ * Scale the whole rem-based layout up on large, wide displays. Below
+ * 1920px this is exactly 16px (identical to today) — normal screens are
+ * untouched. Above 1920px it grows with viewport width via `vw`, which
+ * is itself a percentage-of-viewport-width unit (1vw = 1% of viewport
+ * width), so this is a %-driven scale, not a fixed px jump. The rate is
+ * steeper than a plain proportional zoom, so large screens render
+ * noticeably bigger than "just scaled to fit." Capped at 44px (reached
+ * around ~4300px wide) so 5K/8K screens don't run away indefinitely.
+ */
+html {
+  font-size: clamp(16px, calc(16px + (100vw - 1920px) * 0.0117), 44px);
+}
+
 ::selection {
   background: rgba(99, 102, 241, 0.35);
 }

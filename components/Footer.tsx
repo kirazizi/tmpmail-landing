@@ -67,10 +67,10 @@ export default function Footer() {
         style={{ x: glowX, y: glowY }}
         className="pointer-events-none absolute inset-0"
       >
-        <div className="animate-ambient absolute left-1/2 top-[72%] h-[520px] w-[900px] rounded-full bg-violet-600/15 blur-[150px]" />
-        <div className="animate-drift absolute right-[8%] top-[15%] h-64 w-64 rounded-full bg-fuchsia-600/10 blur-[100px]" />
+        <div className="animate-ambient absolute left-1/2 top-[72%] h-[32.5rem] w-[56.25rem] rounded-full bg-violet-600/15 blur-[9.375rem]" />
+        <div className="animate-drift absolute right-[8%] top-[15%] h-64 w-64 rounded-full bg-fuchsia-600/10 blur-[6.25rem]" />
         <div
-          className="animate-drift absolute left-[6%] top-[38%] h-56 w-56 rounded-full bg-indigo-600/10 blur-[90px]"
+          className="animate-drift absolute left-[6%] top-[38%] h-56 w-56 rounded-full bg-indigo-600/10 blur-[5.625rem]"
           style={{ animationDelay: "-8s" }}
         />
       </motion.div>
@@ -147,7 +147,7 @@ export default function Footer() {
                 className="rounded-3xl border border-white/10 bg-white/[0.04] p-7 backdrop-blur-md"
               >
                 <h3 className="text-lg font-semibold text-white">Upgrade your inbox</h3>
-                <p className="mt-1 max-w-[220px] text-sm leading-relaxed text-zinc-400">
+                <p className="mt-1 max-w-[13.75rem] text-sm leading-relaxed text-zinc-400">
                   Free forever — no signup, gone in an hour
                 </p>
                 <motion.a
@@ -167,7 +167,7 @@ export default function Footer() {
                 >
                   Open Web App
                   <ArrowUpRight
-                    size={15}
+                    size="0.9375rem"
                     className="transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
                   />
                 </motion.a>
@@ -181,7 +181,7 @@ export default function Footer() {
         <div className="relative mt-24 md:mt-36">
           <motion.div style={{ x: logoX }} className="pointer-events-none absolute inset-x-0 bottom-0 h-[75%]">
             <div className="absolute inset-0 bg-[radial-gradient(70%_120%_at_50%_100%,#6d28d9_0%,#4338ca_40%,transparent_75%)]" />
-            <div className="animate-glow-breathe absolute inset-x-[15%] bottom-[-40%] h-[80%] rounded-full bg-violet-500/50 blur-[90px]" />
+            <div className="animate-glow-breathe absolute inset-x-[15%] bottom-[-40%] h-[80%] rounded-full bg-violet-500/50 blur-[5.625rem]" />
           </motion.div>
 
           <motion.div

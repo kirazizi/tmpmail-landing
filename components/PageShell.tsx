@@ -43,7 +43,7 @@ function Preloader({ onDone }: { onDone: () => void }) {
       />
       <div
         aria-hidden
-        className="animate-glow-breathe pointer-events-none absolute inset-x-[20%] bottom-[-25%] h-[45%] rounded-full bg-violet-500/40 blur-[110px]"
+        className="animate-glow-breathe pointer-events-none absolute inset-x-[20%] bottom-[-25%] h-[45%] rounded-full bg-violet-500/40 blur-[6.875rem]"
       />
 
       {/* Wordmark — letters rise out of a mask, serif-italic accent on "mail" */}

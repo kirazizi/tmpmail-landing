@@ -45,7 +45,7 @@ export default function FloatingOrbs({
         >
           <motion.div style={{ x: parallaxX, y: parallaxY }}>
             <div
-              className="rounded-full bg-white/[0.09] blur-[55px]"
+              className="rounded-full bg-white/[0.09] blur-[3.4375rem]"
               style={{ width: o.size, height: o.size }}
             />
           </motion.div>

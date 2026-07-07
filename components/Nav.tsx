@@ -49,8 +49,9 @@ export default function Nav() {
           <Image
             src="/logo-white.png"
             alt="Tmp Mail logo"
-            width={26}
+            width={22}
             height={26}
+            className="h-[1.625rem] w-auto"
           />
         </motion.a>
         {LINKS.map((link) => (

@@ -176,10 +176,10 @@ export default function Statement() {
         }}
       >
         {/* Glow bridging the hero's bottom edge into this section */}
-        <div className="pointer-events-none absolute -top-10 left-1/2 h-48 w-[70%] -translate-x-1/2 rounded-full bg-violet-600/15 blur-[110px]" />
+        <div className="pointer-events-none absolute -top-10 left-1/2 h-48 w-[70%] -translate-x-1/2 rounded-full bg-violet-600/15 blur-[6.875rem]" />
 
-        <WavyBackground className="absolute -top-40 -right-40 h-[560px] w-[560px]" />
-        <WavyBackground className="absolute -bottom-40 -left-40 h-[560px] w-[560px] rotate-180" />
+        <WavyBackground className="absolute -top-40 -right-40 h-[35rem] w-[35rem]" />
+        <WavyBackground className="absolute -bottom-40 -left-40 h-[35rem] w-[35rem] rotate-180" />
 
         {/* Phase A — headline, plays on arrival */}
         <div
@@ -198,7 +198,7 @@ export default function Statement() {
             >
               <span>Own</span>
               <IconBadge open={started} delay={BADGE_DELAYS[0]}>
-                <Mail size={20} />
+                <Mail size="1.25rem" />
               </IconBadge>
               <span>Your</span>
             </div>
@@ -223,7 +223,7 @@ export default function Statement() {
                 ))}
               </span>
               <IconBadge open={started} delay={BADGE_DELAYS[1]}>
-                <Clock size={20} />
+                <Clock size="1.25rem" />
               </IconBadge>
               <span
                 aria-label="Vanish"
@@ -260,7 +260,7 @@ export default function Statement() {
                 style={{ opacity: flying ? 0 : 1 }}
               >
                 <IconBadge open={started} delay={BADGE_DELAYS[2]}>
-                  <EyeOff size={20} />
+                  <EyeOff size="1.25rem" />
                 </IconBadge>
               </span>
               <span ref={wordARef} style={{ opacity: flying ? 0 : 1 }}>
@@ -331,7 +331,7 @@ export default function Statement() {
           >
             <span
               className="relative flex h-full w-full items-center justify-center border border-violet-400/40 bg-white/5 shadow-[0_0_30px_-6px_rgba(167,139,250,0.65)]"
-              style={{ borderRadius: lerp(16, 28, t) }}
+              style={{ borderRadius: `${lerp(1, 1.75, t)}rem` }}
             >
               <span
                 className="absolute inset-0 bg-violet-500/10 blur-md"
@@ -339,7 +339,10 @@ export default function Statement() {
               />
               <EyeOff
                 className="relative text-violet-200"
-                style={{ width: lerp(20, 34, t), height: lerp(20, 34, t) }}
+                style={{
+                  width: `${lerp(1.25, 2.125, t)}rem`,
+                  height: `${lerp(1.25, 2.125, t)}rem`,
+                }}
               />
             </span>
           </div>
