@@ -333,7 +333,13 @@ export default function Hero() {
             whileHover={{ y: -4, scale: 1.03 }}
             className="inline-flex items-center gap-1.5 rounded-full bg-white px-3.5 py-2 text-xs font-semibold text-zinc-950 shadow-md transition-[background-color,box-shadow] hover:bg-violet-100 hover:shadow-[0_10px_30px_-5px_rgba(255,255,255,0.4)]"
           >
-            <Image src="/apple_1240942.png" alt="" width={24} height={24} />
+            <Image
+              src="/apple_1240942.png"
+              alt=""
+              width={24}
+              height={24}
+              className="h-3.5 w-3.5"
+            />
             App Store
           </motion.a>
           <motion.a

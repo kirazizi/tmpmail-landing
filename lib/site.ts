@@ -1,7 +1,7 @@
 export const site = {
   name: "Tmp Mail",
   domain: "tmpmail.dev",
-  webApp: "https://tmpmail.dev",
+  webApp: "https://app.tmpmail.dev",
   // TODO: replace with the real store listing URLs once the mobile app is published.
   playStore: "https://play.google.com/store/apps/details?id=com.anonymous.tmp-mail-mobile",
   appStore: "https://apps.apple.com/app/tmp-mail",

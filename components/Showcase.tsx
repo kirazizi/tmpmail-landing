@@ -235,6 +235,7 @@ export default function Showcase() {
                             alt=""
                             width={32}
                             height={32}
+                            className="h-5 w-5"
                           />
                         ),
                         label: "App Store",

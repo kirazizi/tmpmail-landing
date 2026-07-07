@@ -79,17 +79,6 @@ function Preloader({ onDone }: { onDone: () => void }) {
         </h1>
       </motion.div>
 
-      {/* Eyebrow */}
-      <motion.p
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        exit={{ opacity: 0 }}
-        transition={{ duration: 0.8, delay: 0.6 }}
-        className="absolute left-6 top-6 text-[10px] uppercase tracking-[0.35em] text-zinc-500 md:left-10 md:top-10"
-      >
-        Private · Disposable · Gone in an hour
-      </motion.p>
-
       {/* Giant counter, bottom-right */}
       <motion.p
         initial={{ opacity: 0, y: 20 }}
