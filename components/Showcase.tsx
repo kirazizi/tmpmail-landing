@@ -185,7 +185,7 @@ export default function Showcase() {
     <section id="apps" ref={sectionRef} className="relative bg-black">
       <div className="mx-auto max-w-6xl px-4">
         {/* ——— Card 1: Mobile app ——— */}
-        <div className="sticky top-0 flex h-screen items-center">
+        <div className="sticky top-0 flex h-dvh items-center">
           <div
             className="w-full origin-top"
             style={{
@@ -239,7 +239,7 @@ export default function Showcase() {
                           />
                         ),
                         label: "App Store",
-                        cls: "bg-white text-zinc-950 hover:bg-violet-100",
+                        cls: "border border-transparent bg-white text-zinc-950 hover:bg-violet-100",
                       },
                       {
                         href: site.playStore,
@@ -280,7 +280,7 @@ export default function Showcase() {
                     whileInView={{ opacity: 1, y: 0, scale: 1, rotate: 0 }}
                     viewport={inView}
                     transition={{ duration: 1, delay: 0.35, ease: EASE }}
-                    className="mt-4 -mb-28"
+                    className="mt-4 md:-mb-28"
                   >
                     <div className="animate-float-phone">
                       <Tilt>
@@ -372,7 +372,7 @@ export default function Showcase() {
         </div>
 
         {/* ——— Card 2: Web app — slides up and covers card 1 ——— */}
-        <div className="sticky top-0 flex h-screen items-center">
+        <div className="sticky top-0 flex h-dvh items-center">
           <motion.div
             className="w-full"
             initial={{ opacity: 0, y: 60, scale: 0.96 }}
@@ -429,7 +429,7 @@ export default function Showcase() {
                     viewport={inView}
                     whileHover={{ y: -6 }}
                     transition={{ duration: 1, delay: 0.35, ease: EASE }}
-                    className="relative mt-4 -mb-16 ml-10 overflow-hidden rounded-t-2xl border border-white/10 bg-[#100c18] shadow-[0_40px_120px_-20px_rgba(0,0,0,0.8)] md:ml-0"
+                    className="relative mt-4 ml-10 overflow-hidden rounded-t-2xl border border-white/10 bg-[#100c18] shadow-[0_40px_120px_-20px_rgba(0,0,0,0.8)] md:-mb-16 md:ml-0"
                   >
                     <Reflection />
                     {/* Window chrome */}

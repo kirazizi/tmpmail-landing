@@ -436,7 +436,7 @@ export default function Upgrade() {
     <section id="how" ref={sectionRef} className="relative bg-black md:h-[190vh]">
       <motion.div
         style={{ opacity: exitOpacity }}
-        className="relative overflow-hidden py-24 md:sticky md:top-0 md:h-screen md:py-0"
+        className="relative overflow-hidden py-24 md:sticky md:top-0 md:h-dvh md:py-0"
       >
         {/* Oversized background typography */}
         <div className="relative flex h-full flex-col justify-center px-6 md:px-[4vw]">
@@ -446,7 +446,7 @@ export default function Upgrade() {
             viewport={inView}
             transition={{ duration: 1, ease: EASE }}
             style={{ y: headY }}
-            className="whitespace-nowrap text-[clamp(3.5rem,10.5vw,11rem)] font-medium leading-none tracking-tight text-white"
+            className="whitespace-nowrap text-[clamp(2.25rem,10.5vw,11rem)] font-medium leading-none tracking-tight text-white md:text-[clamp(3.5rem,10.5vw,11rem)]"
           >
             Upgrade Your
           </motion.h2>
@@ -456,7 +456,7 @@ export default function Upgrade() {
             viewport={inView}
             transition={{ duration: 1, delay: 0.35, ease: EASE }}
             style={{ y: headY }}
-            className="pointer-events-none absolute right-[5%] top-[54%] font-normal italic text-zinc-600 font-[family-name:var(--font-playfair)] text-[clamp(3rem,9.5vw,10rem)] leading-none"
+            className="pointer-events-none absolute right-[5%] top-[54%] font-normal italic text-zinc-600 font-[family-name:var(--font-playfair)] text-[clamp(1.75rem,9.5vw,10rem)] leading-none md:text-[clamp(3rem,9.5vw,10rem)]"
           >
             Inbox
           </motion.span>

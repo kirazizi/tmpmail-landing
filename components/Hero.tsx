@@ -83,6 +83,18 @@ export default function Hero() {
     offset: ["start start", "end start"],
   });
 
+  // The globe is a canvas with its own requestAnimationFrame loop, which
+  // keeps burning CPU even while hidden via CSS. Skip mounting it entirely
+  // on small screens, where it's mostly obscured behind the phone anyway.
+  const [showGlobe, setShowGlobe] = useState(true);
+  useEffect(() => {
+    const mq = window.matchMedia("(min-width: 768px)");
+    const update = () => setShowGlobe(mq.matches);
+    update();
+    mq.addEventListener("change", update);
+    return () => mq.removeEventListener("change", update);
+  }, []);
+
   // Layered scroll depth: background lags most, phone leads.
   const bgY = useTransform(scrollYProgress, [0, 1], [0, 120]);
   const blobY = useTransform(scrollYProgress, [0, 1], [0, 80]);
@@ -95,6 +107,9 @@ export default function Hero() {
   // section (down) or back to the top (up) — never parks halfway between.
   useEffect(() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    // Desktop-only: on touch devices this fights native momentum scrolling
+    // and can strand content (e.g. the CTA card) off-screen mid-snap.
+    if (window.matchMedia("(pointer: coarse)").matches) return;
 
     let animating = false;
     const snapTo = (top: number) => {
@@ -146,7 +161,7 @@ export default function Hero() {
     <section
       id="top"
       ref={ref}
-      className="relative h-[100svh] min-h-[43.75rem] overflow-hidden bg-[#07050e]"
+      className="relative h-[100svh] min-h-[37.5rem] overflow-hidden bg-[#07050e] md:min-h-[43.75rem]"
     >
       {/* Deep-space base: faint violet nebula high, black at the edges */}
       <motion.div style={{ y: bgY, opacity: glowFade }} className="absolute inset-0">
@@ -223,7 +238,7 @@ export default function Hero() {
           {/* Atmosphere: dark body with a glowing violet rim */}
           <div className="absolute inset-0 rounded-full bg-[radial-gradient(closest-side,rgba(15,7,36,0.94)_58%,rgba(76,29,149,0.5)_86%,rgba(167,139,250,0.85)_97.5%,transparent_101%)] shadow-[0_-30px_140px_-10px_rgba(139,92,246,0.5)]" />
           {/* Rotating dotted continents */}
-          <Globe className="absolute inset-[3.5%] h-[93%] w-[93%]" />
+          {showGlobe && <Globe className="absolute inset-[3.5%] h-[93%] w-[93%]" />}
           {/* Light falls from above — the lower half sinks into shadow */}
           <div className="absolute inset-0 rounded-full bg-[linear-gradient(to_bottom,transparent_35%,rgba(4,2,10,0.9)_80%)]" />
         </motion.div>
@@ -319,7 +334,7 @@ export default function Hero() {
         initial={{ opacity: 0, y: 40, scale: 0.95 }}
         animate={{ opacity: 1, y: 0, scale: 1 }}
         transition={{ type: "spring", stiffness: 180, damping: 20, delay: 1.7 }}
-        className="absolute bottom-6 right-4 z-20 flex items-center gap-4 rounded-2xl border border-white/15 bg-white/10 p-3 pl-4 backdrop-blur-xl shadow-lg shadow-black/30 md:right-8"
+        className="absolute inset-x-4 bottom-4 z-20 flex flex-col gap-3 rounded-2xl border border-white/15 bg-white/10 p-3.5 backdrop-blur-xl shadow-lg shadow-black/30 sm:inset-x-auto sm:right-4 sm:flex-row sm:items-center sm:gap-4 sm:p-3 sm:pl-4 md:right-8"
       >
         <div className="text-xs">
           <p className="font-medium text-white">Get the mobile app</p>
@@ -331,7 +346,7 @@ export default function Hero() {
             animate={{ scale: [1, 1.06, 1] }}
             transition={{ delay: 2.5, duration: 0.9, ease: "easeInOut" }}
             whileHover={{ y: -4, scale: 1.03 }}
-            className="inline-flex items-center gap-1.5 rounded-full bg-white px-3.5 py-2 text-xs font-semibold text-zinc-950 shadow-md transition-[background-color,box-shadow] hover:bg-violet-100 hover:shadow-[0_10px_30px_-5px_rgba(255,255,255,0.4)]"
+            className="inline-flex items-center gap-1.5 rounded-full border border-transparent bg-white px-3.5 py-2 text-xs font-semibold text-zinc-950 shadow-md transition-[background-color,box-shadow] hover:bg-violet-100 hover:shadow-[0_10px_30px_-5px_rgba(255,255,255,0.4)]"
           >
             <Image
               src="/apple_1240942.png"

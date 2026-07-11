@@ -66,6 +66,9 @@ export default function Statement() {
   useEffect(() => {
     if (!started) return;
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    // Desktop-only: blocking touchmove fights native mobile scrolling and
+    // can leave the page feeling stuck.
+    if (window.matchMedia("(pointer: coarse)").matches) return;
 
     const section = sectionRef.current;
     if (section) {
@@ -169,7 +172,7 @@ export default function Statement() {
     <section id="statement" ref={sectionRef} className="relative h-[220vh] bg-black">
       <div
         ref={stickyRef}
-        className="sticky top-0 h-screen overflow-hidden"
+        className="sticky top-0 h-dvh overflow-hidden"
         style={{
           opacity: 1 - 0.7 * sceneOut,
           filter: sceneOut > 0 ? `blur(${8 * sceneOut}px)` : "none",
@@ -178,8 +181,8 @@ export default function Statement() {
         {/* Glow bridging the hero's bottom edge into this section */}
         <div className="pointer-events-none absolute -top-10 left-1/2 h-48 w-[70%] -translate-x-1/2 rounded-full bg-violet-600/15 blur-[6.875rem]" />
 
-        <WavyBackground className="absolute -top-40 -right-40 h-[35rem] w-[35rem]" />
-        <WavyBackground className="absolute -bottom-40 -left-40 h-[35rem] w-[35rem] rotate-180" />
+        <WavyBackground className="absolute -top-40 -right-40 hidden h-[35rem] w-[35rem] md:block" />
+        <WavyBackground className="absolute -bottom-40 -left-40 hidden h-[35rem] w-[35rem] rotate-180 md:block" />
 
         {/* Phase A — headline, plays on arrival */}
         <div
