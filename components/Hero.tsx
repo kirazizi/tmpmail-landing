@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { motion, useScroll, useTransform } from "framer-motion";
-import { Bell, Clock, Copy, Mail, Play } from "lucide-react";
+import { ArrowRight, Copy, Lock, Play, RotateCw, Settings } from "lucide-react";
 import Image from "next/image";
 import Tilt from "@/components/Tilt";
 import Globe from "@/components/Globe";
@@ -46,25 +46,41 @@ function CountUp() {
   const [val, setVal] = useState(0);
 
   useEffect(() => {
+    let raf = 0;
+    let interval = 0;
+
+    // Live countdown, ticking down once a second and wrapping like the
+    // real app's timer does once its reveal animation settles.
+    const startTicking = () => {
+      interval = window.setInterval(() => {
+        setVal((s) => (s > 0 ? s - 1 : 59 * 60 + 59));
+      }, 1000);
+    };
+
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
       setVal(TARGET);
-      return;
+      startTicking();
+    } else {
+      const t0 = performance.now();
+      const tick = (t: number) => {
+        const k = Math.min(1, (t - t0 - 2200) / 1400); // starts after the phone lands
+        if (k > 0) setVal(Math.round(TARGET * (1 - Math.pow(1 - k, 3))));
+        if (k < 1) raf = requestAnimationFrame(tick);
+        else startTicking();
+      };
+      raf = requestAnimationFrame(tick);
     }
-    let raf = 0;
-    const t0 = performance.now();
-    const tick = (t: number) => {
-      const k = Math.min(1, (t - t0 - 2200) / 1400); // starts after the phone lands
-      if (k > 0) setVal(Math.round(TARGET * (1 - Math.pow(1 - k, 3))));
-      if (k < 1) raf = requestAnimationFrame(tick);
+
+    return () => {
+      cancelAnimationFrame(raf);
+      clearInterval(interval);
     };
-    raf = requestAnimationFrame(tick);
-    return () => cancelAnimationFrame(raf);
   }, []);
 
   const mm = String(Math.floor(val / 60)).padStart(2, "0");
   const ss = String(val % 60).padStart(2, "0");
   return (
-    <span className="font-mono text-sm font-bold tabular-nums text-white">
+    <span className="mt-0.5 block font-mono text-xl font-bold leading-none tracking-tight tabular-nums text-[#f4f3f8]">
       {mm}:{ss}
     </span>
   );
@@ -75,6 +91,14 @@ const screenItem = (delay: number) => ({
   animate: { opacity: 1, y: 0 },
   transition: { duration: 0.5, delay, ease: EASE },
 });
+
+// Mirrors the mobile app's SegmentBar: 18 bars on a sine-wave envelope,
+// opacity brightening left-to-right (min(0.55 + i/30, 1)). `h` is in px,
+// converted to rem at render time so it scales with the page's root font.
+const SEGMENT_BAR = Array.from({ length: 18 }, (_, i) => ({
+  h: Math.round((18 + 10 * Math.sin(i * 0.7)) * 0.55),
+  o: Math.min(0.55 + i / 30, 1),
+}));
 
 export default function Hero() {
   const ref = useRef<HTMLElement | null>(null);
@@ -262,64 +286,141 @@ export default function Hero() {
                   />
                   <div className="absolute left-1/2 top-2.5 z-20 h-5 w-24 -translate-x-1/2 rounded-full border border-zinc-800 bg-zinc-900" />
 
-                  {/*
-                    Placeholder screen — replace with a real screenshot when ready:
-                    <Image src="/app-screen.png" alt="Tmp Mail app" width={640} height={1380} />
-                  */}
-                  <div className="flex h-[30.625rem] flex-col gap-3 bg-gradient-to-b from-zinc-950 via-[#120a28] to-[#1a0f3c] px-3.5 pb-5 pt-12 md:h-[34.375rem]">
+                  <div className="flex h-[30.625rem] flex-col gap-2 bg-[#0a0a0c] px-4 pb-5 pt-12 md:h-[32.5rem]">
+                    {/* Top bar */}
                     <motion.div {...screenItem(2.0)} className="flex items-center justify-between">
-                      <div>
-                        <p className="text-[11px] text-zinc-500">Welcome back</p>
-                        <p className="text-sm font-semibold text-white">Your inbox is clean</p>
+                      <div className="flex items-center gap-1">
+                        <Image
+                          src="/LogoTmpmail.png"
+                          alt=""
+                          width={22}
+                          height={22}
+                          className="h-[1.375rem] w-[1.375rem]"
+                        />
+                        <p className="text-xs font-bold tracking-tight text-[#f4f3f8]">
+                          TmpMail<span className="text-[#8a7afa]">.</span>
+                        </p>
                       </div>
-                      <span className="relative flex h-8 w-8 items-center justify-center rounded-full border border-white/10 bg-white/5 text-violet-300">
-                        <Bell size="0.875rem" />
-                        <span className="absolute -right-0.5 -top-0.5 flex h-2.5 w-2.5">
-                          <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-violet-400 opacity-75" />
-                          <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-violet-400" />
-                        </span>
+                      <span className="flex h-7 w-7 items-center justify-center rounded-full border border-white/[0.07] bg-[#141418]">
+                        <Image
+                          src="/premium.png"
+                          alt=""
+                          width={14}
+                          height={14}
+                          className="h-[0.875rem] w-[0.875rem]"
+                        />
                       </span>
                     </motion.div>
 
+                    {/* Greeting */}
+                    <motion.h4
+                      {...screenItem(2.05)}
+                      className="mt-1 text-base font-bold leading-tight tracking-tight text-[#f4f3f8]"
+                    >
+                      A fresh address,
+                      <br />
+                      <span className="text-[#b8acff]">just for this.</span>
+                    </motion.h4>
+
+                    {/* Address card */}
                     <motion.div
                       {...screenItem(2.12)}
-                      className="relative flex items-center gap-2 overflow-hidden rounded-xl border border-white/10 bg-white/5 p-3"
+                      className="relative mt-1 flex flex-1 flex-col justify-center gap-3 overflow-hidden rounded-[1.5rem] bg-[#141418] p-3"
                     >
-                      <span className="animate-sheen pointer-events-none absolute inset-y-0 left-1/4 w-1/2 bg-gradient-to-r from-transparent via-white/[0.06] to-transparent" />
-                      <span className="flex-1 truncate font-mono text-xs text-zinc-100">
-                        brave-falcon-42@tmpmail.dev
-                      </span>
-                      <Copy size="0.8125rem" className="shrink-0 text-violet-300" />
+                      <div className="pointer-events-none absolute -right-8 -top-8 h-20 w-20 rounded-full bg-[#7c6af5]/30 blur-2xl" />
+                      <div className="pointer-events-none absolute -bottom-8 -left-8 h-16 w-16 rounded-full bg-[#f5a623]/25 blur-2xl" />
+                      <div className="relative">
+                        <div className="flex items-center justify-between">
+                          <p className="text-[0.5625rem] font-bold uppercase tracking-widest text-[#8a8896]">
+                            Your address
+                          </p>
+                          <span className="flex items-center gap-1 rounded-full border border-white/[0.06] bg-white/5 px-2 py-0.5 text-[0.5625rem] font-semibold text-[#c9c7d2]">
+                            <Lock size="0.4375rem" /> Encrypted
+                          </span>
+                        </div>
+                        <p className="mt-1.5 text-[0.5625rem] text-[#555463]">
+                          Your private inbox, no signup needed.
+                        </p>
+                      </div>
+                      <div className="relative">
+                        <p className="truncate text-xl font-bold leading-none tracking-tight text-[#f4f3f8]">
+                          brave-falcon-42
+                        </p>
+                        <p className="mt-1 text-sm text-[#b8acff]">@tmpmail.dev</p>
+                      </div>
+                      <div className="relative flex items-center gap-2">
+                        <span className="flex flex-1 items-center justify-center gap-1.5 rounded-full bg-[#8a7afa] py-1.5 text-[0.625rem] font-bold text-[#0a0a0c] shadow-[0_6px_16px_-4px_rgba(124,106,245,0.6)]">
+                          <Copy size="0.625rem" /> Copy address
+                        </span>
+                        <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-white/[0.07] bg-[#1b1b21] text-[#f4f3f8]">
+                          <RotateCw size="0.6875rem" />
+                        </span>
+                      </div>
                     </motion.div>
 
+                    {/* Timer card */}
                     <motion.div
                       {...screenItem(2.24)}
-                      className="flex items-center justify-between rounded-xl border border-white/10 bg-white/5 p-3"
+                      className="flex items-center justify-between rounded-2xl bg-[#7c6af5]/[0.14] p-2.5"
                     >
-                      <span className="flex items-center gap-1.5 text-[11px] text-violet-200/70">
-                        <Clock size="0.75rem" className="text-amber-400" /> Expires in
-                      </span>
-                      <CountUp />
+                      <div>
+                        <p className="text-[0.5625rem] font-bold uppercase tracking-widest text-[#b8acff]">
+                          Expires in
+                        </p>
+                        <CountUp />
+                        <p className="mt-0.5 text-[0.5625rem] text-[#b8acff]">
+                          Fresh · auto-rotates
+                        </p>
+                      </div>
+                      <div className="flex items-end gap-[0.125rem]">
+                        {SEGMENT_BAR.map((bar, i) => (
+                          <span
+                            key={i}
+                            className="w-[0.125rem] rounded-full bg-[#b8acff]"
+                            style={{ height: `${bar.h / 16}rem`, opacity: bar.o }}
+                          />
+                        ))}
+                      </div>
                     </motion.div>
 
-                    <div className="flex-1 space-y-2">
-                      {["GitHub", "Figma", "Netlify", "Vercel"].map((from, i) => (
-                        <motion.div
-                          key={from}
-                          {...screenItem(2.36 + i * 0.12)}
-                          className="flex items-center gap-2.5 rounded-xl border border-white/10 bg-white/5 p-2.5"
-                        >
-                          <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-violet-500/25 text-violet-300">
-                            <Mail size="0.8125rem" />
-                          </span>
-                          <div className="min-w-0">
-                            <p className="text-[11px] font-semibold text-zinc-100">{from}</p>
-                            <p className="truncate text-[10px] text-zinc-400">
-                              {i === 0 ? "Your verification code…" : "Confirm your email…"}
-                            </p>
-                          </div>
-                        </motion.div>
-                      ))}
+                    {/* CTA cards */}
+                    <div className="flex gap-2">
+                      <motion.div
+                        {...screenItem(2.36)}
+                        className="flex flex-1 flex-col justify-between rounded-2xl border border-white/[0.07] bg-[#1b1b21] p-2.5"
+                      >
+                        <div>
+                          <p className="text-lg font-bold leading-none tracking-tight text-[#f4f3f8]">
+                            4
+                          </p>
+                          <p className="mt-1.5 text-[0.5625rem] font-bold text-[#f4f3f8]">
+                            Open inbox
+                          </p>
+                          <p className="mt-0.5 text-[0.5rem] text-[#8a8896]">4 new · just now</p>
+                        </div>
+                        <span className="mt-2 flex h-5 w-5 shrink-0 items-center justify-center self-end rounded-full bg-[#141418]">
+                          <ArrowRight size="0.5625rem" className="text-[#f4f3f8]" />
+                        </span>
+                      </motion.div>
+                      <motion.div
+                        {...screenItem(2.42)}
+                        className="flex flex-1 flex-col justify-between rounded-2xl border border-white/[0.07] bg-[#1b1b21] p-2.5"
+                      >
+                        <div>
+                          <p className="text-xs font-bold leading-none tracking-tight text-[#f4f3f8]">
+                            Settings
+                          </p>
+                          <p className="mt-1.5 text-[0.5625rem] font-bold text-[#c9c7d2]">
+                            Customize
+                          </p>
+                          <p className="mt-0.5 text-[0.5rem] text-[#8a8896]">
+                            Theme · expiry · alerts
+                          </p>
+                        </div>
+                        <span className="mt-2 flex h-5 w-5 shrink-0 items-center justify-center self-end rounded-full bg-[#141418]">
+                          <Settings size="0.5625rem" className="text-[#f4f3f8]" />
+                        </span>
+                      </motion.div>
                     </div>
                   </div>
                 </div>
