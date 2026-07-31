@@ -47,7 +47,7 @@ export default function Nav() {
         initial="hidden"
         animate="show"
         variants={{ show: { transition: { staggerChildren: 0.08, delayChildren: 0.25 } } }}
-        className="flex items-center gap-1 rounded-full border border-white/15 bg-white/10 p-1.5 pl-3 backdrop-blur-md shadow-lg shadow-black/20 md:backdrop-blur-xl"
+        className="flex items-center gap-1 rounded-full border border-white/15 bg-black/40 p-1.5 pl-3 shadow-lg shadow-black/20 md:bg-white/10 md:backdrop-blur-xl"
       >
         <motion.a
           variants={item}
@@ -61,6 +61,7 @@ export default function Nav() {
             width={22}
             height={26}
             className="h-[1.625rem] w-auto"
+            priority
           />
         </motion.a>
         {LINKS.map((link) => (
@@ -101,7 +102,7 @@ export default function Nav() {
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: -8, scale: 0.97 }}
             transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
-            className="mt-2 flex w-[calc(100vw-2rem)] max-w-xs flex-col overflow-hidden rounded-2xl border border-white/15 bg-black/80 p-1.5 backdrop-blur-md shadow-lg shadow-black/30 sm:hidden"
+            className="mt-2 flex w-[calc(100vw-2rem)] max-w-xs flex-col overflow-hidden rounded-2xl border border-white/15 bg-black/90 p-1.5 shadow-lg shadow-black/30 sm:hidden"
           >
             {LINKS.map((link) => (
               <a

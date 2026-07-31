@@ -89,7 +89,7 @@ function CardShell({
 }) {
   return (
     <div
-      className={`group relative overflow-hidden rounded-3xl border border-white/10 bg-[#141118]/90 p-6 shadow-[0_30px_60px_-15px_rgba(0,0,0,0.8)] backdrop-blur-sm transition-[border-color,box-shadow,backdrop-filter] duration-300 hover:border-white/25 hover:backdrop-blur-md hover:shadow-[0_35px_90px_-15px_rgba(139,92,246,0.5)] ${className}`}
+      className={`group relative overflow-hidden rounded-3xl border border-white/10 bg-[#141118]/90 p-6 shadow-[0_30px_60px_-15px_rgba(0,0,0,0.8)] transition-[border-color,box-shadow,backdrop-filter] duration-300 hover:border-white/25 hover:shadow-[0_35px_90px_-15px_rgba(139,92,246,0.5)] md:backdrop-blur-sm md:hover:backdrop-blur-md ${className}`}
     >
       <span
         aria-hidden
@@ -301,7 +301,7 @@ type CardDef = {
 };
 
 const CARDS: CardDef[] = [
-  { left: "3%", top: "6%", depth: 1.1, driftX: -24, drift: "animate-card-drift-a", dur: "6s", mobile: true,
+  { left: "3%", top: "15%", depth: 1.1, driftX: -24, drift: "animate-card-drift-a", dur: "6s", mobile: true,
     node: (
       <CardShell className="w-[11.875rem]">
         <span className="flex h-10 w-10 items-center justify-center rounded-full bg-violet-400 text-zinc-950">
@@ -311,7 +311,7 @@ const CARDS: CardDef[] = [
         <p className="text-sm text-zinc-500">in your real inbox</p>
       </CardShell>
     ) },
-  { left: "58%", top: "4%", depth: 0.9, driftX: 28, drift: "animate-card-drift-b", dur: "7.5s", rock: true, mobile: true,
+  { left: "58%", top: "14%", depth: 0.9, driftX: 28, drift: "animate-card-drift-b", dur: "7.5s", rock: true, mobile: true,
     node: (
       <EmailCard
         from="GitHub"
@@ -320,11 +320,11 @@ const CARDS: CardDef[] = [
         sheenDelay={1.5}
       />
     ) },
-  { left: "34%", top: "10%", depth: 0.75, driftX: 12, drift: "animate-card-drift-c", dur: "5s",
+  { left: "34%", top: "18%", depth: 0.75, driftX: 12, drift: "animate-card-drift-c", dur: "5s",
     node: <SuccessCard /> },
-  { left: "80%", top: "20%", depth: 1.3, driftX: 36, drift: "animate-card-drift-a", dur: "4.5s", mobile: true,
+  { left: "80%", top: "25%", depth: 1.3, driftX: 36, drift: "animate-card-drift-a", dur: "4.5s", mobile: true,
     node: <NotifCard /> },
-  { left: "74%", top: "8%", depth: 1.35, driftX: 30, drift: "animate-card-drift-b", dur: "8s",
+  { left: "74%", top: "16%", depth: 1.35, driftX: 30, drift: "animate-card-drift-b", dur: "8s",
     node: <TagBadge label="1-hour TTL" /> },
   { left: "18%", top: "28%", depth: 1.2, driftX: -32, drift: "animate-card-drift-c", dur: "6.5s", rock: true, mobile: true,
     node: (
@@ -436,7 +436,7 @@ export default function Upgrade() {
     <section id="how" ref={sectionRef} className="relative bg-black md:h-[190vh]">
       <motion.div
         style={{ opacity: exitOpacity }}
-        className="relative overflow-hidden py-24 md:sticky md:top-0 md:h-dvh md:py-0"
+        className="relative py-24 md:sticky md:top-0 md:h-dvh md:py-0"
       >
         {/* Oversized background typography */}
         <div className="relative flex h-full flex-col justify-center px-6 md:px-[4vw]">

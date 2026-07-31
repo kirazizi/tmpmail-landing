@@ -112,6 +112,21 @@ html {
   }
 }
 
+/*
+ * Mobile phones can't composite these for free: box-shadow, filter and
+ * background-position keyframes force a main-thread repaint every frame
+ * (unlike transform/opacity, which the compositor handles), and on small
+ * screens the effect is barely visible anyway. Freeze them to their
+ * resting frame below the tablet breakpoint.
+ */
+@media (max-width: 767px) {
+  .animate-glow-pulse,
+  .animate-glow-fade,
+  .animate-text-gradient {
+    animation: none !important;
+  }
+}
+
 /* ---------- Ambient animations ---------- */
 
 @keyframes float {

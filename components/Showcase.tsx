@@ -22,6 +22,7 @@ import {
 import Image from "next/image";
 import { Parallax } from "@/components/motion";
 import Tilt from "@/components/Tilt";
+import BetaModal from "@/components/BetaModal";
 import { site } from "@/lib/site";
 
 const EASE = [0.22, 1, 0.36, 1] as const;
@@ -182,6 +183,7 @@ function Ripples() {
 /* ---------- section ---------- */
 
 export default function Showcase() {
+  const [betaOpen, setBetaOpen] = useState(false);
   const sectionRef = useRef<HTMLElement | null>(null);
   const [p, setP] = useState(0);
 
@@ -256,47 +258,37 @@ export default function Showcase() {
                     />
                   </p>
                   <div className="mt-8 flex flex-wrap gap-3">
-                    {[
-                      {
-                        href: site.appStore,
-                        icon: (
-                          <Image
-                            src="/apple_1240942.png"
-                            alt=""
-                            width={32}
-                            height={32}
-                            className="h-5 w-5"
-                          />
-                        ),
-                        label: "App Store",
-                        cls: "border border-transparent bg-white text-zinc-950 hover:bg-violet-100",
-                      },
-                      {
-                        href: site.playStore,
-                        icon: <Play size="1rem" className="fill-current" />,
-                        label: "Google Play",
-                        cls: "border border-white/25 bg-white/10 text-white backdrop-blur hover:bg-white/20",
-                      },
-                    ].map((b, i) => (
-                      <motion.a
-                        key={b.label}
-                        href={b.href}
-                        initial={{ opacity: 0, scale: 0.9 }}
-                        whileInView={{ opacity: 1, scale: 1 }}
-                        viewport={inView}
-                        whileHover={{ y: -4, scale: 1.03 }}
-                        transition={{
-                          type: "spring",
-                          stiffness: 300,
-                          damping: 18,
-                          delay: 0.95 + i * 0.1,
-                        }}
-                        className={`animate-glow-pulse inline-flex items-center gap-2.5 rounded-full px-5 py-3 text-sm font-semibold transition-colors ${b.cls}`}
-                      >
-                        {b.icon}
-                        {b.label}
-                      </motion.a>
-                    ))}
+                    {/* iOS — Coming Soon */}
+                    <motion.span
+                      initial={{ opacity: 0, scale: 0.9 }}
+                      whileInView={{ opacity: 1, scale: 1, transition: { type: "spring", stiffness: 300, damping: 18, delay: 0.95 } }}
+                      viewport={inView}
+                      className="inline-flex cursor-not-allowed items-center gap-2 rounded-full border border-white/10 bg-white/5 px-4 py-2.5 text-xs font-semibold text-white/35"
+                    >
+                      <Image
+                        src="/apple_1240942.png"
+                        alt="Apple logo"
+                        width={32}
+                        height={32}
+                        className="h-4 w-4"
+                        style={{ filter: "brightness(0) invert(1)", opacity: 0.35 }}
+                      />
+                      iOS Coming Soon
+                    </motion.span>
+                    {/* Android — opens beta modal */}
+                    <motion.button
+                      type="button"
+                      aria-label="Open Android Beta signup modal"
+                      initial={{ opacity: 0, scale: 0.9 }}
+                      whileInView={{ opacity: 1, scale: 1, transition: { type: "spring", stiffness: 300, damping: 18, delay: 1.05 } }}
+                      viewport={inView}
+                      whileHover={{ y: -4, scale: 1.03 }}
+                      onClick={() => setBetaOpen(true)}
+                      className="animate-glow-pulse inline-flex items-center gap-2 rounded-full border border-white/25 bg-white/15 px-4 py-2.5 text-xs font-semibold text-white transition-colors hover:bg-white/20 md:bg-white/10 md:backdrop-blur"
+                    >
+                      <Play size="1rem" className="fill-current" />
+                      Google Play
+                    </motion.button>
                   </div>
                 </Parallax>
 
@@ -329,7 +321,7 @@ export default function Showcase() {
                               <div className="flex items-center gap-1">
                                 <Image
                                   src="/LogoTmpmail.png"
-                                  alt=""
+                                  alt="Tmp Mail app logo"
                                   width={22}
                                   height={22}
                                   className="h-[1.375rem] w-[1.375rem]"
@@ -341,7 +333,7 @@ export default function Showcase() {
                               <span className="flex h-7 w-7 items-center justify-center rounded-full border border-white/[0.07] bg-[#141418]">
                                 <Image
                                   src="/premium.png"
-                                  alt=""
+                                  alt="Premium badge"
                                   width={14}
                                   height={14}
                                   className="h-[0.875rem] w-[0.875rem]"
@@ -687,6 +679,7 @@ export default function Showcase() {
           </motion.div>
         </div>
       </div>
+      <BetaModal open={betaOpen} onClose={() => setBetaOpen(false)} />
     </section>
   );
 }

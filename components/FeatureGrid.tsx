@@ -136,7 +136,7 @@ function Zone({
         viewport={{ once: true, margin: "-10%" }}
         transition={{ duration: 0.7, delay: index * 0.15, ease: EASE }}
         whileHover={{ y: -8, scale: 1.02 }}
-        className={`group relative h-full overflow-hidden rounded-3xl border border-white/[0.06] bg-white/[0.015] p-8 backdrop-blur-[2px] transition-[border-color,background-color,box-shadow,backdrop-filter] duration-300 hover:border-white/20 hover:bg-white/[0.04] hover:shadow-[0_20px_70px_-15px_rgba(139,92,246,0.45)] hover:backdrop-blur-md ${className}`}
+        className={`group relative h-full overflow-hidden rounded-3xl border border-white/[0.06] bg-white/[0.03] p-8 transition-[border-color,background-color,box-shadow,backdrop-filter] duration-300 hover:border-white/20 hover:bg-white/[0.04] hover:shadow-[0_20px_70px_-15px_rgba(139,92,246,0.45)] md:bg-white/[0.015] md:backdrop-blur-[2px] md:hover:backdrop-blur-md ${className}`}
       >
         {/* Gradient highlight sweeping through */}
         <span

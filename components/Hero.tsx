@@ -7,6 +7,7 @@ import Image from "next/image";
 import Tilt from "@/components/Tilt";
 import Globe from "@/components/Globe";
 import ScrollCue from "@/components/ScrollCue";
+import BetaModal from "@/components/BetaModal";
 import { site } from "@/lib/site";
 
 const EASE = [0.22, 1, 0.36, 1] as const;
@@ -24,21 +25,6 @@ const PARTICLES = Array.from({ length: 14 }, (_, i) => ({
 }));
 
 const TITLE = "tmp mail";
-
-const charContainer = {
-  hidden: {},
-  show: { transition: { staggerChildren: 0.05, delayChildren: 0.35 } },
-};
-
-const charVar = {
-  hidden: { opacity: 0, y: 30, filter: "blur(10px)" },
-  show: {
-    opacity: 1,
-    y: 0,
-    filter: "blur(0px)",
-    transition: { duration: 0.6, ease: EASE },
-  },
-};
 
 /** Counts up to 42:17 once mounted, then holds. */
 function CountUp() {
@@ -63,7 +49,7 @@ function CountUp() {
     } else {
       const t0 = performance.now();
       const tick = (t: number) => {
-        const k = Math.min(1, (t - t0 - 2200) / 1400); // starts after the phone lands
+        const k = Math.min(1, (t - t0 - 100) / 400); // starts quickly for fast LCP
         if (k > 0) setVal(Math.round(TARGET * (1 - Math.pow(1 - k, 3))));
         if (k < 1) raf = requestAnimationFrame(tick);
         else startTicking();
@@ -101,23 +87,12 @@ const SEGMENT_BAR = Array.from({ length: 18 }, (_, i) => ({
 }));
 
 export default function Hero() {
+  const [betaOpen, setBetaOpen] = useState(false);
   const ref = useRef<HTMLElement | null>(null);
   const { scrollYProgress } = useScroll({
     target: ref,
     offset: ["start start", "end start"],
   });
-
-  // The globe is a canvas with its own requestAnimationFrame loop, which
-  // keeps burning CPU even while hidden via CSS. Skip mounting it entirely
-  // on small screens, where it's mostly obscured behind the phone anyway.
-  const [showGlobe, setShowGlobe] = useState(true);
-  useEffect(() => {
-    const mq = window.matchMedia("(min-width: 768px)");
-    const update = () => setShowGlobe(mq.matches);
-    update();
-    mq.addEventListener("change", update);
-    return () => mq.removeEventListener("change", update);
-  }, []);
 
   // Layered scroll depth: background lags most, phone leads.
   const bgY = useTransform(scrollYProgress, [0, 1], [0, 120]);
@@ -225,21 +200,17 @@ export default function Hero() {
         className="relative z-[2] flex flex-col items-center px-4 pt-24 text-center md:pt-28"
       >
         <motion.h1
-          variants={charContainer}
-          initial="hidden"
-          animate="show"
+          initial={{ opacity: 0.8, y: 8 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.2, ease: EASE }}
           className="lowercase font-semibold tracking-tight leading-none text-white font-[family-name:var(--font-space-grotesk)] text-[clamp(3.25rem,9.5vw,8rem)] [text-shadow:0_0_60px_rgba(196,181,253,0.4)]"
         >
-          {TITLE.split("").map((c, i) => (
-            <motion.span key={i} variants={charVar} className="inline-block">
-              {c === " " ? " " : c}
-            </motion.span>
-          ))}
+          {TITLE}
         </motion.h1>
         <motion.p
-          initial={{ opacity: 0, y: 18 }}
+          initial={{ opacity: 0.5, y: 6 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.7, delay: 1.05, ease: EASE }}
+          transition={{ duration: 0.3, delay: 0.05, ease: EASE }}
           className="mt-3 text-lg font-medium text-violet-100/85 md:text-2xl"
         >
           One click. One hour. Zero trace.
@@ -252,17 +223,17 @@ export default function Hero() {
         className="pointer-events-none absolute left-1/2 top-[42%] z-[1] w-[min(125vw,71.875rem)] -translate-x-1/2"
       >
         <motion.div
-          initial={{ opacity: 0, scale: 0.93, y: 80 }}
-          animate={{ opacity: 1, scale: 1, y: 0 }}
-          transition={{ duration: 1.8, delay: 0.4, ease: EASE }}
+          initial={{ opacity: 0.3, scale: 0.98 }}
+          animate={{ opacity: 1, scale: 1 }}
+          transition={{ duration: 0.4, delay: 0.05, ease: EASE }}
           className="relative aspect-square"
         >
           {/* Halo bloom behind the sphere */}
           <div className="animate-glow-breathe absolute inset-[-6%] rounded-full bg-violet-600/25 blur-[8.75rem]" />
           {/* Atmosphere: dark body with a glowing violet rim */}
           <div className="absolute inset-0 rounded-full bg-[radial-gradient(closest-side,rgba(15,7,36,0.94)_58%,rgba(76,29,149,0.5)_86%,rgba(167,139,250,0.85)_97.5%,transparent_101%)] shadow-[0_-30px_140px_-10px_rgba(139,92,246,0.5)]" />
-          {/* Rotating dotted continents */}
-          {showGlobe && <Globe className="absolute inset-[3.5%] h-[93%] w-[93%]" />}
+          {/* Rotating dotted continents — hidden on mobile via CSS for zero layout shift */}
+          <Globe className="hidden md:block absolute inset-[3.5%] h-[93%] w-[93%]" />
           {/* Light falls from above — the lower half sinks into shadow */}
           <div className="absolute inset-0 rounded-full bg-[linear-gradient(to_bottom,transparent_35%,rgba(4,2,10,0.9)_80%)]" />
         </motion.div>
@@ -272,9 +243,9 @@ export default function Hero() {
       <div className="absolute left-1/2 top-[45%] z-10 -translate-x-1/2">
         <motion.div style={{ y: phoneY, scale: phoneScale }}>
           <motion.div
-            initial={{ opacity: 0, y: 100, scale: 0.85, rotate: 8 }}
+            initial={{ opacity: 0, y: 60, scale: 0.9, rotate: 4 }}
             animate={{ opacity: 1, y: 0, scale: 1, rotate: -6 }}
-            transition={{ duration: 1.1, delay: 1.2, ease: EASE }}
+            transition={{ duration: 0.7, delay: 0.25, ease: EASE }}
           >
             <div className="animate-float-phone">
               <Tilt lift={6} max={7}>
@@ -288,14 +259,15 @@ export default function Hero() {
 
                   <div className="flex h-[30.625rem] flex-col gap-2 bg-[#0a0a0c] px-4 pb-5 pt-12 md:h-[32.5rem]">
                     {/* Top bar */}
-                    <motion.div {...screenItem(2.0)} className="flex items-center justify-between">
+                    <motion.div {...screenItem(0.35)} className="flex items-center justify-between">
                       <div className="flex items-center gap-1">
                         <Image
                           src="/LogoTmpmail.png"
-                          alt=""
+                          alt="Tmp Mail app logo"
                           width={22}
                           height={22}
                           className="h-[1.375rem] w-[1.375rem]"
+                          priority
                         />
                         <p className="text-xs font-bold tracking-tight text-[#f4f3f8]">
                           TmpMail<span className="text-[#8a7afa]">.</span>
@@ -304,7 +276,7 @@ export default function Hero() {
                       <span className="flex h-7 w-7 items-center justify-center rounded-full border border-white/[0.07] bg-[#141418]">
                         <Image
                           src="/premium.png"
-                          alt=""
+                          alt="Premium badge"
                           width={14}
                           height={14}
                           className="h-[0.875rem] w-[0.875rem]"
@@ -314,7 +286,7 @@ export default function Hero() {
 
                     {/* Greeting */}
                     <motion.h4
-                      {...screenItem(2.05)}
+                      {...screenItem(0.4)}
                       className="mt-1 text-base font-bold leading-tight tracking-tight text-[#f4f3f8]"
                     >
                       A fresh address,
@@ -324,7 +296,7 @@ export default function Hero() {
 
                     {/* Address card */}
                     <motion.div
-                      {...screenItem(2.12)}
+                      {...screenItem(0.45)}
                       className="relative mt-1 flex flex-1 flex-col justify-center gap-3 overflow-hidden rounded-[1.5rem] bg-[#141418] p-3"
                     >
                       <div className="pointer-events-none absolute -right-8 -top-8 h-20 w-20 rounded-full bg-[#7c6af5]/30 blur-2xl" />
@@ -360,7 +332,7 @@ export default function Hero() {
 
                     {/* Timer card */}
                     <motion.div
-                      {...screenItem(2.24)}
+                      {...screenItem(0.5)}
                       className="flex items-center justify-between rounded-2xl bg-[#7c6af5]/[0.14] p-2.5"
                     >
                       <div>
@@ -386,7 +358,7 @@ export default function Hero() {
                     {/* CTA cards */}
                     <div className="flex gap-2">
                       <motion.div
-                        {...screenItem(2.36)}
+                        {...screenItem(0.55)}
                         className="flex flex-1 flex-col justify-between rounded-2xl border border-white/[0.07] bg-[#1b1b21] p-2.5"
                       >
                         <div>
@@ -403,7 +375,7 @@ export default function Hero() {
                         </span>
                       </motion.div>
                       <motion.div
-                        {...screenItem(2.42)}
+                        {...screenItem(0.6)}
                         className="flex flex-1 flex-col justify-between rounded-2xl border border-white/[0.07] bg-[#1b1b21] p-2.5"
                       >
                         <div>
@@ -432,44 +404,44 @@ export default function Hero() {
 
       {/* CTA card — bottom right, enters last */}
       <motion.div
-        initial={{ opacity: 0, y: 40, scale: 0.95 }}
+        initial={{ opacity: 0, y: 30, scale: 0.95 }}
         animate={{ opacity: 1, y: 0, scale: 1 }}
-        transition={{ type: "spring", stiffness: 180, damping: 20, delay: 1.7 }}
-        className="absolute inset-x-4 bottom-4 z-20 flex flex-col gap-3 rounded-2xl border border-white/15 bg-white/10 p-3.5 backdrop-blur-xl shadow-lg shadow-black/30 sm:inset-x-auto sm:right-4 sm:flex-row sm:items-center sm:gap-4 sm:p-3 sm:pl-4 md:right-8"
+        transition={{ type: "spring", stiffness: 180, damping: 20, delay: 0.45 }}
+        className="absolute inset-x-4 bottom-4 z-20 flex flex-col gap-3 rounded-2xl border border-white/15 bg-black/50 p-3.5 shadow-lg shadow-black/30 sm:inset-x-auto sm:right-4 sm:flex-row sm:items-center sm:gap-4 sm:p-3 sm:pl-4 md:right-8 md:bg-white/10 md:backdrop-blur-xl"
       >
         <div className="text-xs">
           <p className="font-medium text-white">Get the mobile app</p>
           <p className="mt-0.5 text-violet-100/70">Push alerts the second mail lands</p>
         </div>
         <div className="flex gap-2">
-          <motion.a
-            href={site.appStore}
-            animate={{ scale: [1, 1.06, 1] }}
-            transition={{ delay: 2.5, duration: 0.9, ease: "easeInOut" }}
-            whileHover={{ y: -4, scale: 1.03 }}
-            className="inline-flex items-center gap-1.5 rounded-full border border-transparent bg-white px-3.5 py-2 text-xs font-semibold text-zinc-950 shadow-md transition-[background-color,box-shadow] hover:bg-violet-100 hover:shadow-[0_10px_30px_-5px_rgba(255,255,255,0.4)]"
-          >
+          {/* iOS — Coming Soon */}
+          <span className="inline-flex cursor-not-allowed items-center gap-1.5 rounded-full border border-white/15 bg-white/10 px-3.5 py-2 text-xs font-semibold text-white/60">
             <Image
               src="/apple_1240942.png"
-              alt=""
+              alt="Apple logo"
               width={24}
               height={24}
-              className="h-3.5 w-3.5"
+              className="h-[0.875rem] w-[0.875rem]"
+              style={{ filter: "brightness(0) invert(1)", opacity: 0.6 }}
             />
-            App Store
-          </motion.a>
-          <motion.a
-            href={site.playStore}
+            iOS Coming Soon
+          </span>
+          {/* Android — opens beta modal */}
+          <motion.button
+            type="button"
+            aria-label="Open Android Beta signup modal"
+            onClick={() => setBetaOpen(true)}
             whileHover={{ y: -4, scale: 1.03 }}
-            className="inline-flex items-center gap-1.5 rounded-full border border-white/25 bg-white/10 px-3.5 py-2 text-xs font-semibold text-white backdrop-blur transition-colors hover:bg-white/20"
+            className="inline-flex items-center gap-1.5 rounded-full border border-white/25 bg-white/15 px-3.5 py-2 text-xs font-semibold text-white transition-colors hover:bg-white/20 md:bg-white/10 md:backdrop-blur"
           >
-            <Play size="0.75rem" className="fill-current" />
+            <Play size="0.875rem" className="fill-current" />
             Google Play
-          </motion.a>
+          </motion.button>
         </div>
       </motion.div>
 
       <ScrollCue target="statement" />
+      <BetaModal open={betaOpen} onClose={() => setBetaOpen(false)} />
     </section>
   );
 }

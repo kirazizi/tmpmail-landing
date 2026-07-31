@@ -160,7 +160,7 @@ export default function Statement() {
 
   // Cross-fade out: the whole scene blurs and dims at the very end,
   // handing off to the floating-cards section below.
-  const sceneOut = ramp(p, 0.9, 1);
+  const sceneOut = ramp(p, 0.82, 0.98);
 
   const lineStyle = (delay: number, hidden: string) => ({
     opacity: started ? 1 : 0,
@@ -172,10 +172,10 @@ export default function Statement() {
     <section id="statement" ref={sectionRef} className="relative h-[220vh] bg-black">
       <div
         ref={stickyRef}
-        className="sticky top-0 h-dvh overflow-hidden"
+        className="sticky top-0 h-dvh"
         style={{
-          opacity: 1 - 0.7 * sceneOut,
-          filter: sceneOut > 0 ? `blur(${8 * sceneOut}px)` : "none",
+          opacity: Math.max(0, 1 - sceneOut),
+          filter: sceneOut > 0 ? `blur(${12 * sceneOut}px)` : "none",
         }}
       >
         {/* Glow bridging the hero's bottom edge into this section */}

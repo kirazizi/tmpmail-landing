@@ -115,6 +115,7 @@ export default function Footer() {
               </motion.div>
 
               <motion.nav
+                aria-label="Footer Navigation"
                 variants={stagger}
                 initial="hidden"
                 whileInView="show"
@@ -144,7 +145,7 @@ export default function Footer() {
                 whileInView={{ opacity: 1, x: 0 }}
                 viewport={inView}
                 transition={{ type: "spring", stiffness: 120, damping: 18, delay: 0.7 }}
-                className="rounded-3xl border border-white/10 bg-white/[0.04] p-7 backdrop-blur-md"
+                className="rounded-3xl border border-white/10 bg-white/[0.08] p-7 md:bg-white/[0.04] md:backdrop-blur-md"
               >
                 <h3 className="text-lg font-semibold text-white">Upgrade your inbox</h3>
                 <p className="mt-1 max-w-[13.75rem] text-sm leading-relaxed text-zinc-400">
@@ -208,7 +209,7 @@ export default function Footer() {
             className="relative mx-auto flex max-w-[88rem] flex-wrap items-center justify-between gap-4 px-6 pb-6 pt-8 text-xs text-white/70 md:px-12"
           >
             <p>© 2026 Tmp Mail. All rights reserved.</p>
-            <nav className="flex gap-8">
+            <nav aria-label="Legal Navigation" className="flex gap-8">
               <a href={site.privacy} className="transition-colors hover:text-white">
                 Privacy policy
               </a>

@@ -189,9 +189,26 @@ export default function Globe({ className = "" }: { className?: string }) {
     });
     ro.observe(canvas);
 
+    // Scrolled off-screen — the loop would otherwise keep burning CPU/GPU
+    // for the rest of the session, competing with every later section's
+    // own animations.
+    const io = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          if (!raf && !reduced) raf = requestAnimationFrame(draw);
+        } else {
+          cancelAnimationFrame(raf);
+          raf = 0;
+        }
+      },
+      { threshold: 0 }
+    );
+    io.observe(canvas);
+
     return () => {
       cancelAnimationFrame(raf);
       ro.disconnect();
+      io.disconnect();
     };
   }, []);
 
