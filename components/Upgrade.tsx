@@ -438,15 +438,15 @@ export default function Upgrade() {
         style={{ opacity: exitOpacity }}
         className="relative py-24 md:sticky md:top-0 md:h-dvh md:py-0"
       >
-        {/* Oversized background typography */}
-        <div className="relative flex h-full flex-col justify-center px-6 md:px-[4vw]">
+        {/* Desktop Oversized background typography */}
+        <div className="relative hidden md:flex h-full flex-col justify-center px-[4vw]">
           <motion.h2
             initial={{ opacity: 0, scale: 0.96, filter: "blur(10px)" }}
             whileInView={{ opacity: 1, scale: 1, filter: "blur(0px)" }}
             viewport={inView}
             transition={{ duration: 1, ease: EASE }}
             style={{ y: headY }}
-            className="whitespace-nowrap text-[clamp(2.25rem,10.5vw,11rem)] font-medium leading-none tracking-tight text-white md:text-[clamp(3.5rem,10.5vw,11rem)]"
+            className="whitespace-nowrap text-[clamp(3.5rem,10.5vw,11rem)] font-medium leading-none tracking-tight text-white"
           >
             Upgrade Your
           </motion.h2>
@@ -456,7 +456,7 @@ export default function Upgrade() {
             viewport={inView}
             transition={{ duration: 1, delay: 0.35, ease: EASE }}
             style={{ y: headY }}
-            className="pointer-events-none absolute right-[5%] top-[54%] font-normal italic text-zinc-600 font-[family-name:var(--font-playfair)] text-[clamp(1.75rem,9.5vw,10rem)] leading-none md:text-[clamp(3rem,9.5vw,10rem)]"
+            className="pointer-events-none absolute right-[5%] top-[54%] font-normal italic text-zinc-600 font-[family-name:var(--font-playfair)] text-[clamp(3rem,9.5vw,10rem)] leading-none"
           >
             Inbox
           </motion.span>
@@ -469,19 +469,116 @@ export default function Upgrade() {
           ))}
         </div>
 
-        {/* Mobile — simple stacked reveal */}
-        <div className="mt-12 flex flex-col items-center gap-5 px-6 md:hidden">
-          {CARDS.filter((c) => c.mobile).map((card, i) => (
-            <motion.div
-              key={i}
-              initial={{ opacity: 0, y: 40, scale: 0.95 }}
-              whileInView={{ opacity: 1, y: 0, scale: 1 }}
-              viewport={inView}
-              transition={{ duration: 0.7, delay: i * 0.08, ease: EASE }}
-            >
-              {card.node}
-            </motion.div>
-          ))}
+        {/* Mobile Layout — Unified Dark Violet & Zinc Hub */}
+        <div className="flex flex-col gap-6 px-5 py-8 md:hidden">
+          {/* Mobile Header */}
+          <motion.div
+            initial={{ opacity: 0, y: 28, filter: "blur(8px)" }}
+            whileInView={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+            viewport={inView}
+            transition={{ duration: 0.7, ease: EASE }}
+            className="text-center"
+          >
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-white/5 px-3.5 py-1 text-[11px] font-semibold uppercase tracking-widest text-violet-300">
+              <Zap size="0.75rem" /> Next-Gen Privacy
+            </span>
+            <h2 className="mt-3 text-3xl font-bold tracking-tight text-white font-[family-name:var(--font-space-grotesk)]">
+              Upgrade Your <span className="text-violet-400 font-normal italic font-[family-name:var(--font-playfair)]">Inbox</span>
+            </h2>
+            <p className="mt-2 text-xs leading-relaxed text-zinc-400 max-w-xs mx-auto">
+              Stop exposing your primary email address to data leaks, spam, and trackers.
+            </p>
+          </motion.div>
+
+          {/* Glassmorphic Comparison Card */}
+          <motion.div
+            initial={{ opacity: 0, y: 32, scale: 0.96 }}
+            whileInView={{ opacity: 1, y: 0, scale: 1 }}
+            viewport={inView}
+            transition={{ duration: 0.8, delay: 0.15, ease: EASE }}
+            className="relative overflow-hidden rounded-3xl border border-white/10 bg-[#141118]/90 p-5 shadow-2xl backdrop-blur-xl"
+          >
+            <div className="pointer-events-none absolute -top-12 -right-12 h-32 w-32 rounded-full bg-violet-600/15 blur-2xl" />
+
+            <div className="space-y-3">
+              {/* Permanent Email (Exposed) */}
+              <div className="relative rounded-2xl border border-white/10 bg-[#0a0a0c] p-4">
+                <div className="flex items-center justify-between mb-1.5">
+                  <span className="text-xs font-semibold text-zinc-300 flex items-center gap-1.5">
+                    <span className="flex h-4 w-4 items-center justify-center rounded-full border border-white/10 bg-white/5 text-[10px] text-zinc-400">✕</span>
+                    Permanent Email
+                  </span>
+                  <span className="rounded-full border border-white/10 bg-white/5 px-2 py-0.5 text-[9px] font-semibold text-zinc-400 uppercase tracking-wider">
+                    Exposed
+                  </span>
+                </div>
+                <p className="text-[11px] leading-relaxed text-zinc-500">
+                  Breached in data leaks, tracked across sites, and permanently spammed.
+                </p>
+              </div>
+
+              {/* Tmp Mail (Protected) */}
+              <div className="relative rounded-2xl border border-violet-500/30 bg-violet-500/10 p-4">
+                <div className="flex items-center justify-between mb-1.5">
+                  <span className="text-xs font-semibold text-white flex items-center gap-1.5">
+                    <span className="flex h-4 w-4 items-center justify-center rounded-full bg-violet-400 text-zinc-950 font-bold text-[10px]">✓</span>
+                    Tmp Mail Inbox
+                  </span>
+                  <span className="rounded-full border border-violet-400/30 bg-violet-500/20 px-2 py-0.5 text-[9px] font-semibold text-violet-300 uppercase tracking-wider">
+                    Protected
+                  </span>
+                </div>
+                <p className="text-[11px] leading-relaxed text-violet-200/80">
+                  Single-use disposable address. All mail and server logs self-destruct after 60 mins.
+                </p>
+              </div>
+            </div>
+          </motion.div>
+
+          {/* Unified Bento Stats Grid */}
+          <motion.div
+            initial={{ opacity: 0, y: 32, scale: 0.96 }}
+            whileInView={{ opacity: 1, y: 0, scale: 1 }}
+            viewport={inView}
+            transition={{ duration: 0.8, delay: 0.25, ease: EASE }}
+            className="grid grid-cols-2 gap-3"
+          >
+            {/* Card 1 */}
+            <div className="rounded-2xl border border-white/10 bg-[#141118]/90 p-4">
+              <span className="text-xs font-mono font-medium text-violet-400 uppercase tracking-wider block mb-1">
+                Privacy
+              </span>
+              <p className="text-2xl font-bold tracking-tight text-white font-mono">100%</p>
+              <p className="text-[11px] text-zinc-500 mt-1">Anonymous</p>
+            </div>
+
+            {/* Card 2 */}
+            <div className="rounded-2xl border border-white/10 bg-[#141118]/90 p-4">
+              <span className="text-xs font-mono font-medium text-violet-400 uppercase tracking-wider block mb-1">
+                Duration
+              </span>
+              <p className="text-2xl font-bold tracking-tight text-violet-300 font-mono">60 Min</p>
+              <p className="text-[11px] text-zinc-500 mt-1">Auto-Purging</p>
+            </div>
+
+            {/* Card 3 */}
+            <div className="rounded-2xl border border-white/10 bg-[#141118]/90 p-4">
+              <span className="text-xs font-mono font-medium text-violet-400 uppercase tracking-wider block mb-1">
+                Speed
+              </span>
+              <p className="text-2xl font-bold tracking-tight text-white font-mono">&lt; 1 sec</p>
+              <p className="text-[11px] text-zinc-500 mt-1">OTP Delivery</p>
+            </div>
+
+            {/* Card 4 */}
+            <div className="rounded-2xl border border-white/10 bg-[#141118]/90 p-4">
+              <span className="text-xs font-mono font-medium text-violet-400 uppercase tracking-wider block mb-1">
+                Security
+              </span>
+              <p className="text-2xl font-bold tracking-tight text-violet-300 font-mono">0</p>
+              <p className="text-[11px] text-zinc-500 mt-1">Logs Retained</p>
+            </div>
+          </motion.div>
         </div>
       </motion.div>
     </section>

@@ -215,6 +215,36 @@ export default function Hero() {
         >
           One click. One hour. Zero trace.
         </motion.p>
+
+        {/* Mobile-Native App Download CTA Bar */}
+        <motion.div
+          initial={{ opacity: 0, y: 10 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.4, delay: 0.1, ease: EASE }}
+          className="mt-5 flex flex-wrap items-center justify-center gap-2.5 sm:hidden"
+        >
+          <motion.button
+            type="button"
+            aria-label="Open Android Beta signup modal"
+            onClick={() => setBetaOpen(true)}
+            whileTap={{ scale: 0.95 }}
+            className="animate-glow-pulse inline-flex items-center gap-2 rounded-full border border-white/25 bg-white/15 px-4 py-2 text-xs font-semibold text-white shadow-lg backdrop-blur-xl transition-all hover:bg-white/20"
+          >
+            <Play size="0.875rem" className="fill-current" />
+            Google Play
+          </motion.button>
+          <span className="inline-flex cursor-not-allowed items-center gap-1.5 rounded-full border border-white/15 bg-white/5 px-3.5 py-2 text-xs font-semibold text-white/50 backdrop-blur-md">
+            <Image
+              src="/apple_1240942.png"
+              alt="Apple logo"
+              width={24}
+              height={24}
+              className="h-[0.875rem] w-[0.875rem]"
+              style={{ filter: "brightness(0) invert(1)", opacity: 0.5 }}
+            />
+            iOS Soon
+          </span>
+        </motion.div>
       </motion.div>
 
       {/* Dotted Earth rising from the bottom — atmosphere rim + rotating dot globe */}
@@ -402,12 +432,12 @@ export default function Hero() {
         </motion.div>
       </div>
 
-      {/* CTA card — bottom right, enters last */}
+      {/* CTA card — bottom right on desktop/tablet, hidden on mobile */}
       <motion.div
         initial={{ opacity: 0, y: 30, scale: 0.95 }}
         animate={{ opacity: 1, y: 0, scale: 1 }}
         transition={{ type: "spring", stiffness: 180, damping: 20, delay: 0.45 }}
-        className="absolute inset-x-4 bottom-4 z-20 flex flex-col gap-3 rounded-2xl border border-white/15 bg-black/50 p-3.5 shadow-lg shadow-black/30 sm:inset-x-auto sm:right-4 sm:flex-row sm:items-center sm:gap-4 sm:p-3 sm:pl-4 md:right-8 md:bg-white/10 md:backdrop-blur-xl"
+        className="hidden sm:flex sm:absolute sm:bottom-4 sm:right-4 md:right-8 z-20 items-center gap-4 rounded-2xl border border-white/15 bg-black/60 p-3 pl-4 shadow-lg shadow-black/30 backdrop-blur-xl md:bg-white/10"
       >
         <div className="text-xs">
           <p className="font-medium text-white">Get the mobile app</p>
@@ -415,7 +445,7 @@ export default function Hero() {
         </div>
         <div className="flex gap-2">
           {/* iOS — Coming Soon */}
-          <span className="inline-flex cursor-not-allowed items-center gap-1.5 rounded-full border border-white/15 bg-white/10 px-3.5 py-2 text-xs font-semibold text-white/60">
+          <span className="inline-flex cursor-not-allowed items-center gap-1.5 rounded-full border border-white/15 bg-white/10 px-3 py-1.5 text-xs font-semibold text-white/60">
             <Image
               src="/apple_1240942.png"
               alt="Apple logo"
@@ -432,7 +462,7 @@ export default function Hero() {
             aria-label="Open Android Beta signup modal"
             onClick={() => setBetaOpen(true)}
             whileHover={{ y: -4, scale: 1.03 }}
-            className="inline-flex items-center gap-1.5 rounded-full border border-white/25 bg-white/15 px-3.5 py-2 text-xs font-semibold text-white transition-colors hover:bg-white/20 md:bg-white/10 md:backdrop-blur"
+            className="inline-flex items-center gap-1.5 rounded-full border border-white/25 bg-white/15 px-3 py-1.5 text-xs font-semibold text-white transition-colors hover:bg-white/20 md:bg-white/10 md:backdrop-blur"
           >
             <Play size="0.875rem" className="fill-current" />
             Google Play

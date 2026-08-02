@@ -211,13 +211,14 @@ export default function Showcase() {
 
   // As the second card slides up and covers the first, the first
   // recedes: slightly smaller and darker, like a buried deck card.
+  // On mobile the sticky effect doesn't activate, so buried stays near 0.
   const buried = ramp(p, 0.15, 0.9);
 
   return (
     <section id="apps" ref={sectionRef} className="relative bg-black">
       <div className="mx-auto max-w-6xl px-4">
         {/* ——— Card 1: Mobile app ——— */}
-        <div className="sticky top-0 flex h-dvh items-center">
+        <div className="md:sticky md:top-0 md:flex md:h-dvh md:items-center py-6 md:py-0">
           <div
             className="w-full origin-top"
             style={{
@@ -237,27 +238,27 @@ export default function Showcase() {
               <div className="animate-bg-drift absolute inset-[-12%] bg-[radial-gradient(130%_160%_at_80%_-20%,#8b5cf6_0%,#6d28d9_30%,#3b0f7a_65%,#1a0b38_100%)]" />
               <Ripples />
 
-              <div className="relative grid items-center gap-6 md:grid-cols-2">
-                <Parallax speed={0.02} className="p-10 pb-0 md:p-16 md:pb-16">
+              <div className="relative grid items-center gap-6 md:grid-cols-2 md:[grid-template-rows:auto]">
+                <Parallax speed={0.02} className="p-6 md:p-16">
                   <motion.p
                     initial={{ opacity: 0 }}
                     whileInView={{ opacity: 1 }}
                     viewport={inView}
                     transition={{ duration: 0.6, delay: 0.15 }}
-                    className="text-sm font-medium text-violet-200/80"
+                    className="text-xs font-semibold uppercase tracking-wider text-violet-300 md:text-sm md:normal-case md:tracking-normal md:text-violet-200/80"
                   >
                     For your pocket
                   </motion.p>
-                  <h2 className="mt-4 text-4xl font-medium leading-tight tracking-tight text-white md:text-5xl">
+                  <h2 className="mt-2 text-2xl font-bold leading-tight tracking-tight text-white md:mt-4 md:text-5xl">
                     <Lines lines={["Your inbox,", "in your pocket"]} delay={0.3} />
                   </h2>
-                  <p className="mt-5 max-w-md text-base leading-relaxed text-violet-100/70">
+                  <p className="mt-3 max-w-md text-xs leading-relaxed text-violet-100/70 md:mt-5 md:text-base">
                     <Words
-                      text="The Tmp Mail app for Android and iOS adds push notifications, so verification codes reach you the second they arrive — no refreshing, no waiting. One tap for a fresh address, one hour until it never existed."
+                      text="The Tmp Mail app for Android and iOS adds push notifications, so verification codes reach you the second they arrive — no refreshing, no waiting."
                       delay={0.6}
                     />
                   </p>
-                  <div className="mt-8 flex flex-wrap gap-3">
+                  <div className="mt-5 flex flex-wrap gap-2.5 md:mt-8 md:gap-3">
                     {/* iOS — Coming Soon */}
                     <motion.span
                       initial={{ opacity: 0, scale: 0.9 }}
@@ -292,8 +293,8 @@ export default function Showcase() {
                   </div>
                 </Parallax>
 
-                {/* Phone mockup — delayed entrance, float, tilt, reflections */}
-                <Parallax speed={0.06} className="relative flex justify-center md:justify-end md:pr-20">
+                {/* Phone mockup — cropped top peek on mobile, full on desktop */}
+                <Parallax speed={0.06} className="relative flex justify-center overflow-hidden h-[14rem] mt-2 md:h-auto md:overflow-visible md:justify-end md:pr-20 md:mt-0">
                   {/* Ambient glow behind the phone */}
                   <div className="animate-glow-breathe pointer-events-none absolute right-[8%] top-1/2 h-[23.75rem] w-[20rem] -translate-y-1/2 rounded-full bg-violet-400/30 blur-[6.25rem]" />
 
@@ -306,7 +307,7 @@ export default function Showcase() {
                   >
                     <div className="animate-float-phone">
                       <Tilt>
-                        <div className="relative w-[16.875rem] overflow-hidden rounded-[3rem] border-[6px] border-zinc-800 bg-zinc-950 shadow-[0_40px_120px_-20px_rgba(0,0,0,0.8)] transition-shadow duration-300 hover:shadow-[0_40px_140px_-20px_rgba(139,92,246,0.55)]">
+                        <div className="relative w-[13.5rem] overflow-hidden rounded-[2.5rem] border-[4px] border-zinc-800 bg-zinc-950 shadow-[0_30px_90px_-15px_rgba(0,0,0,0.8)] transition-shadow duration-300 hover:shadow-[0_40px_140px_-20px_rgba(139,92,246,0.55)] md:w-[16.875rem] md:rounded-[3rem] md:border-[6px]">
                           <Reflection />
                           <div className="absolute left-1/2 top-3 z-20 h-6 w-24 -translate-x-1/2 rounded-full border border-zinc-800 bg-zinc-900" />
                           <div className="flex h-[32.5rem] flex-col gap-2 bg-[#0a0a0c] px-4 pb-5 pt-12">
@@ -481,7 +482,7 @@ export default function Showcase() {
         </div>
 
         {/* ——— Card 2: Web app — slides up and covers card 1 ——— */}
-        <div className="sticky top-0 flex h-dvh items-center">
+        <div className="md:sticky md:top-0 md:flex md:h-dvh md:items-center py-6 md:py-0">
           <motion.div
             className="w-full"
             initial={{ opacity: 0, y: 60, scale: 0.96 }}
@@ -494,22 +495,22 @@ export default function Showcase() {
               <Ripples />
 
               <div className="relative grid items-center gap-6 md:grid-cols-[1fr_1.2fr]">
-                <Parallax speed={0.02} className="p-10 pb-0 md:p-16 md:pb-16">
+                <Parallax speed={0.02} className="p-6 md:p-16">
                   <motion.p
                     initial={{ opacity: 0 }}
                     whileInView={{ opacity: 1 }}
                     viewport={inView}
                     transition={{ duration: 0.6, delay: 0.15 }}
-                    className="text-sm font-medium text-violet-200/80"
+                    className="text-xs font-semibold uppercase tracking-wider text-violet-300 md:text-sm md:normal-case md:tracking-normal md:text-violet-200/80"
                   >
                     For your browser
                   </motion.p>
-                  <h2 className="mt-4 text-4xl font-medium leading-tight tracking-tight text-white md:text-5xl">
+                  <h2 className="mt-2 text-2xl font-bold leading-tight tracking-tight text-white md:mt-4 md:text-5xl">
                     <Lines lines={["Full power,", "zero installs"]} delay={0.3} />
                   </h2>
-                  <p className="mt-5 max-w-md text-base leading-relaxed text-violet-100/70">
+                  <p className="mt-3 max-w-md text-xs leading-relaxed text-violet-100/70 md:mt-5 md:text-base">
                     <Words
-                      text="The web app runs in any browser — generate an address, watch messages stream in live, and read full HTML emails safely sandboxed. No extension, no account, nothing to clean up."
+                      text="The web app runs in any browser — generate an address, watch messages stream in live, and read full HTML emails safely sandboxed."
                       delay={0.6}
                     />
                   </p>
@@ -520,7 +521,7 @@ export default function Showcase() {
                     viewport={inView}
                     whileHover={{ y: -4, scale: 1.03 }}
                     transition={{ type: "spring", stiffness: 300, damping: 18, delay: 0.95 }}
-                    className="animate-glow-pulse group mt-8 inline-flex items-center gap-2 rounded-full bg-white px-6 py-3.5 text-sm font-semibold text-zinc-950 transition-colors hover:bg-violet-100"
+                    className="animate-glow-pulse group mt-5 inline-flex items-center gap-2 rounded-full bg-white px-5 py-2.5 text-xs font-semibold text-zinc-950 transition-colors hover:bg-violet-100 md:mt-8 md:px-6 md:py-3.5 md:text-sm"
                   >
                     Open Web App
                     <ArrowUpRight
@@ -530,15 +531,15 @@ export default function Showcase() {
                   </motion.a>
                 </Parallax>
 
-                {/* Browser mockup — bleeding off the right edge */}
-                <Parallax speed={0.05} className="md:-mr-16">
+                {/* Browser mockup — cropped top peek on mobile, full on desktop */}
+                <Parallax speed={0.05} className="relative overflow-hidden h-[13rem] mt-2 md:h-auto md:overflow-visible md:-mr-16 md:mt-0">
                   <motion.div
                     initial={{ opacity: 0, y: 80, scale: 0.92 }}
                     whileInView={{ opacity: 1, y: 0, scale: 1 }}
                     viewport={inView}
                     whileHover={{ y: -6 }}
                     transition={{ duration: 1, delay: 0.35, ease: EASE }}
-                    className="relative mt-4 ml-10 overflow-hidden rounded-t-2xl border border-white/10 bg-[#100c18] shadow-[0_40px_120px_-20px_rgba(0,0,0,0.8)] md:-mb-16 md:ml-0"
+                    className="relative mt-4 ml-4 overflow-hidden rounded-t-2xl border border-white/10 bg-[#100c18] shadow-[0_40px_120px_-20px_rgba(0,0,0,0.8)] md:-mb-16 md:ml-0"
                   >
                     <Reflection />
                     {/* Window chrome */}
