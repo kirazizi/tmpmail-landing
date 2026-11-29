@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { X, CheckCircle2, Loader2 } from "lucide-react";
+import BetaVerification from "./BetaVerification";
 
 const EASE = [0.22, 1, 0.36, 1] as const;
 type Status = "idle" | "loading" | "success" | "error";
@@ -15,6 +16,8 @@ export default function BetaModal({
   onClose: () => void;
 }) {
   const [email, setEmail] = useState("");
+  const [turnstileToken, setTurnstileToken] = useState("");
+  const [verificationAttempt, setVerificationAttempt] = useState(0);
   const [device, setDevice] = useState<"android" | "both">("android");
   const [status, setStatus] = useState<Status>("idle");
   const [emailError, setEmailError] = useState("");
@@ -25,6 +28,7 @@ export default function BetaModal({
       setTimeout(() => inputRef.current?.focus(), 300);
       setStatus("idle");
       setEmail("");
+      setTurnstileToken("");
       setEmailError("");
     }
   }, [open]);
@@ -50,18 +54,21 @@ export default function BetaModal({
       return;
     }
     setEmailError("");
-    if (status === "loading") return;
+    if (status === "loading" || !turnstileToken) return;
     setStatus("loading");
     try {
       const res = await fetch("/api/beta", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ email: email.trim(), platform: device }),
+        body: JSON.stringify({ email: email.trim(), platform: device, turnstileToken }),
       });
-      if (!res.ok) throw new Error("Failed");
+      const result = await res.json();
+      if (!res.ok || result.success !== true) throw new Error("Failed");
       setStatus("success");
     } catch {
       setStatus("error");
+      setTurnstileToken("");
+      setVerificationAttempt((value) => value + 1);
     }
   };
 
@@ -204,10 +211,12 @@ export default function BetaModal({
                       </p>
                     )}
 
+                    <BetaVerification key={verificationAttempt} onToken={setTurnstileToken} />
+
                     {/* Submit */}
                     <button
                       type="submit"
-                      disabled={status === "loading"}
+                      disabled={status === "loading" || !turnstileToken}
                       className="flex w-full items-center justify-center gap-2 rounded-xl bg-violet-600 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-violet-500 disabled:opacity-50"
                     >
                       {status === "loading" ? (

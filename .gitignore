@@ -9,3 +9,7 @@ npm-debug.log*
 !.env.example
 *.tsbuildinfo
 next-env.d.ts
+
+# Local tooling archives and settings
+ngrok*.tgz
+.claude/

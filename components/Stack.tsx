@@ -137,7 +137,8 @@ export default function Stack({
       onMouseLeave={() => pauseOnHover && setIsPaused(false)}
     >
       {stack.map((card, index) => {
-        const randomRotate = randomRotation ? Math.random() * 10 - 5 : 0;
+        // Stable per-card tilt: server HTML and initial client render must match.
+        const randomRotate = randomRotation ? ((card.id * 137) % 100) / 10 - 5 : 0;
         return (
           <CardRotate
             key={card.id}
@@ -150,7 +151,7 @@ export default function Stack({
               onClick={() => shouldEnableClick && sendToBack(card.id)}
               animate={{
                 rotateZ: (stack.length - index - 1) * 4 + randomRotate,
-                scale: 1 + index * 0.06 - stack.length * 0.06,
+                scale: Number((1 + index * 0.06 - stack.length * 0.06).toFixed(2)),
                 transformOrigin: "90% 90%"
               }}
               initial={false}
